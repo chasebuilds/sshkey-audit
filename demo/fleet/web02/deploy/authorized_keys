@@ -1,0 +1,2 @@
+# collected 2026-12-01 from web02.corp.example (synthetic demo data)
+restrict,command="/usr/local/bin/deploy-hook",from="10.40.0.0/24" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJhT3MZ4YaCXvLmwUzXuVJX8BXVP4mktr4w1QCxxlNh2 deploy@build01.corp.example

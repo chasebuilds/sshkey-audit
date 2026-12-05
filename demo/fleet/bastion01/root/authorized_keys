@@ -1,0 +1,2 @@
+# collected 2026-12-01 from bastion01.corp.example (synthetic demo data)
+from="10.20.0.0/16,!10.20.0.5",no-agent-forwarding ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILIIMJYFYuJGPxx7nXMjDcEQOf8nTDDxJinBpcSiZeOy alice.nguyen@corp.example

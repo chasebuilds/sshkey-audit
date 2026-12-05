@@ -1,0 +1,406 @@
+sshkey-audit  root=fleet  as-of=2026-12-01
+80 files, 94 key lines (4 invalid), 40 unique keys, 12 hosts, 73 accounts, 5 certificates, 2 trusted CAs
+findings: 21 high, 36 medium, 10 low, 45 info
+signatures: not verified (certificates are parsed, not checked)
+
+== HIGH (21) ==
+SKA001 legacy01/root:5  SHA256:YMGdKkczkkU1mmoNuv67ti241kTkFssN74miXN7l7C0
+    DSA key: ssh-dss key, 1024 bits
+    fix: Replace with an Ed25519 key. OpenSSH disables ssh-dss by default and has removed DSA support.
+SKA002 legacy01/oracle:2  SHA256:3I/DpSb70Moczj4d5EKDoYHB24mvSb1+xvD7g3dAcFs
+    RSA key under 2048 bits: RSA 1024 bits
+    fix: Replace with Ed25519 (or RSA 3072+ where Ed25519 is not supported).
+SKA010 legacy01/appuser:2
+    Key data does not decode: truncated: wanted 32 bytes at offset 19, have 11
+    fix: Fix or remove the line; sshd cannot use it.
+SKA011 web04/root:2  SHA256:2cb6PU7w4AZsIV0sAvYehWLAYx+Psbrfmw1MC7e1aEs
+    Key type does not match the blob: line says 'ssh-rsa' but the blob contains 'ssh-ed25519'
+    fix: Correct the key type or replace the line with the real public key.
+SKA021 fleet-wide  SHA256:UPJjuKmCQ5IOzPnuo7hyyIsK9ds0PlSvHufgz4jx/tk
+    Same key used by different owners: roster owners ivy.chen, jack.moore all match this key
+    fix: Issue separate keys per person; a shared private key cannot be attributed or revoked per person.
+SKA031 build01/henry:2  SHA256:gA2AZ+Lj2Ly21apkRxgRYCN7XIp1YU5O84JhoOah98g
+    Key belongs to someone who has left: owner henry.adams (status left)
+    fix: Remove the key from every host listed and rotate anything it could reach.
+SKA031 db01/dan:2  SHA256:Ouj8fD7XC+7eQO6ojossPSE0tDESGXwbN0mMN7pGECM
+    Key belongs to someone who has left: owner dan.kim (status left)
+    fix: Remove the key from every host listed and rotate anything it could reach.
+SKA031 db02/root:2  SHA256:Ouj8fD7XC+7eQO6ojossPSE0tDESGXwbN0mMN7pGECM
+    Key belongs to someone who has left: owner dan.kim (status left)
+    fix: Remove the key from every host listed and rotate anything it could reach.
+SKA031 git01/henry:2  SHA256:gA2AZ+Lj2Ly21apkRxgRYCN7XIp1YU5O84JhoOah98g
+    Key belongs to someone who has left: owner henry.adams (status left)
+    fix: Remove the key from every host listed and rotate anything it could reach.
+SKA031 legacy01/admin:2  SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s
+    Key belongs to someone who has left: owner ssh-ca-2019 (status left)
+    fix: Remove the key from every host listed and rotate anything it could reach.
+SKA031 legacy01/olivia:2  SHA256:EdeEFa2am9vYHvcfEPJFzuso6sVD4IVXEIZp/kq3XpE
+    Key belongs to someone who has left: owner olivia.reed (status left)
+    fix: Remove the key from every host listed and rotate anything it could reach.
+SKA031 legacy01/root:4  SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s
+    Key belongs to someone who has left: owner ssh-ca-2019 (status left)
+    fix: Remove the key from every host listed and rotate anything it could reach.
+SKA031 web03/frank:2  SHA256:+f443i5jWj3oD0YCN/wkMrSeE/DoGm3n6zTcmRpfhCI
+    Key belongs to someone who has left: owner frank.li (end date 2026-11-15)
+    fix: Remove the key from every host listed and rotate anything it could reach.
+SKA031 web04/frank:2  SHA256:+f443i5jWj3oD0YCN/wkMrSeE/DoGm3n6zTcmRpfhCI
+    Key belongs to someone who has left: owner frank.li (end date 2026-11-15)
+    fix: Remove the key from every host listed and rotate anything it could reach.
+SKA040 legacy01/root:3  SHA256:8A/w4At10f1rYA+Uxv5vh0ZER55omrBCPyX3SAL984k
+    Admin account key without from=: root key with options [none]
+    fix: Add from="<admin network>" to keys on root and admin accounts.
+SKA040 legacy01/root:4  SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s
+    Admin account key without from=: root key with options [cert-authority]
+    fix: Add from="<admin network>" to keys on root and admin accounts.
+SKA040 legacy01/root:5  SHA256:YMGdKkczkkU1mmoNuv67ti241kTkFssN74miXN7l7C0
+    Admin account key without from=: root key with options [none]
+    fix: Add from="<admin network>" to keys on root and admin accounts.
+SKA040 mon01/admin:2  SHA256:Y6Dvv7eEa+yCbxdZf5Z249R8StMZ+CR5dijzqfxogsM
+    Admin account key without from=: admin key with options [none]
+    fix: Add from="<admin network>" to keys on root and admin accounts.
+SKA040 web01/root:2  SHA256:YU3u0s+pY6+htdwBEQYsgl0c9ouCiEpgAuy7uD24JkA
+    Admin account key without from=: root key with options [none]
+    fix: Add from="<admin network>" to keys on root and admin accounts.
+SKA073 build01/jenkins:1  SHA256:Ygc88hXyBHTQNT1p7pxaifyqInQ2rlUvlSXp6f13jV8
+    Certificate has no principals: key id 'jenkins-any', serial 1003: user certificate with no principals (valid for any user)
+    fix: Reissue with explicit principals; an empty list means any principal of that type.
+SKA080 git01/git:2  SHA256:zKvfI+r3PPW709ZIpd31GPESSloEOYV62CZEBr9mXso
+    Permissive forwarding option: permitopen="*:*" allows any host and port
+    fix: Limit permitopen/permitlisten to the exact host:port needed, or use restrict.
+
+== MEDIUM (36) ==
+SKA012 git01/git:3
+    Invalid authorized_keys line: unknown option 'allow-everything'; sshd skips the whole line
+    fix: Fix the options syntax; sshd skips lines it cannot parse.
+SKA012 web02/www-data:2
+    Invalid authorized_keys line: unterminated double quote in options
+    fix: Fix the options syntax; sshd skips lines it cannot parse.
+SKA020 fleet-wide  SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM
+    Key deployed widely (sprawl): 5 accounts on 5 hosts: bastion01, web01, web02, web03, web04
+    fix: Give each person or service its own key and remove the shared copies.
+SKA020 fleet-wide  SHA256:8A/w4At10f1rYA+Uxv5vh0ZER55omrBCPyX3SAL984k
+    Key deployed widely (sprawl): 7 accounts on 7 hosts: build01, db01, db02, legacy01, mon01, web01, web02
+    fix: Give each person or service its own key and remove the shared copies.
+SKA020 fleet-wide  SHA256:GMy+22eL+Rc4Jmh9Rjlg12wAOEZhHVFIGXBqZUHUYg0
+    Key deployed widely (sprawl): 6 accounts on 6 hosts: db01, db02, web01, web02, web03, web04
+    fix: Give each person or service its own key and remove the shared copies.
+SKA020 fleet-wide  SHA256:Qny7eSsjfIupCy19rDI/BzuNji0TdQHTBCVQAFRYoL8
+    Key deployed widely (sprawl): 8 accounts on 8 hosts: db01, db02, git01, mon01, web01, web02, web03, web04
+    fix: Give each person or service its own key and remove the shared copies.
+SKA020 fleet-wide  SHA256:wK3vyk5cVIQ2YZizeEXi0zf071IRAN7yYU9I/eNXPXQ
+    Key deployed widely (sprawl): 6 accounts on 5 hosts: bastion01, web01, web02, web03, web04
+    fix: Give each person or service its own key and remove the shared copies.
+SKA030 fleet-wide  SHA256:3I/DpSb70Moczj4d5EKDoYHB24mvSb1+xvD7g3dAcFs
+    Key not in the owner roster: RSA key, comments ['old build box'], on 1 account(s)
+    fix: Find the owner and add the key to the roster, or remove it.
+SKA030 fleet-wide  SHA256:XvQwgz2XyTNkGOB6axoInALR6IkbafRuPH4eh7Ts2bE
+    Key not in the owner roster: ED25519 key, comments ['svc-report@corp.example'], on 1 account(s)
+    fix: Find the owner and add the key to the roster, or remove it.
+SKA030 fleet-wide  SHA256:Y6Dvv7eEa+yCbxdZf5Z249R8StMZ+CR5dijzqfxogsM
+    Key not in the owner roster: ECDSA key, comments ['(none)'], on 1 account(s)
+    fix: Find the owner and add the key to the roster, or remove it.
+SKA030 fleet-wide  SHA256:YMGdKkczkkU1mmoNuv67ti241kTkFssN74miXN7l7C0
+    Key not in the owner roster: DSA key, comments ['legacy-admin'], on 1 account(s)
+    fix: Find the owner and add the key to the roster, or remove it.
+SKA030 fleet-wide  SHA256:dAPWBnkM2BtLghXAfSndyNzeIgqbnyRgy3jRFeLoOuQ
+    Key not in the owner roster: ED25519 key, comments ['temp-key'], on 1 account(s)
+    fix: Find the owner and add the key to the roster, or remove it.
+SKA030 fleet-wide  SHA256:pSeE8R6sgJowOcMTM+UDMenbnvhFZMkZkTixSp621PQ
+    Key not in the owner roster: ED25519 key, comments ['ubuntu@ip-10-0-3-7'], on 1 account(s)
+    fix: Find the owner and add the key to the roster, or remove it.
+SKA030 fleet-wide  SHA256:pi8VkiQbBjcWEPN2xh05AmoHrmn/G37l9QSTZQvQS3g
+    Key not in the owner roster: ECDSA key, comments ['monitor@mon01.corp.example old'], on 1 account(s)
+    fix: Find the owner and add the key to the roster, or remove it.
+SKA030 fleet-wide  SHA256:yPbQHHoHwUMD2COeVAEtCFthGp6oyhg8iZikdasyfoQ
+    Key not in the owner roster: ED25519 key, comments ['old laptop'], on 1 account(s)
+    fix: Find the owner and add the key to the roster, or remove it.
+SKA041 build01/jenkins:2  SHA256:zKvfI+r3PPW709ZIpd31GPESSloEOYV62CZEBr9mXso
+    Service account key without restrictions: service account jenkins key has no options
+    fix: Add restrict and a command="..." (or from=) to service account keys.
+SKA041 db01/deploy:2  SHA256:Qny7eSsjfIupCy19rDI/BzuNji0TdQHTBCVQAFRYoL8
+    Service account key without restrictions: service account deploy key has no options
+    fix: Add restrict and a command="..." (or from=) to service account keys.
+SKA041 db01/svc-report:2  SHA256:XvQwgz2XyTNkGOB6axoInALR6IkbafRuPH4eh7Ts2bE
+    Service account key without restrictions: service account svc-report key has no options
+    fix: Add restrict and a command="..." (or from=) to service account keys.
+SKA041 db02/deploy:2  SHA256:Qny7eSsjfIupCy19rDI/BzuNji0TdQHTBCVQAFRYoL8
+    Service account key without restrictions: service account deploy key has no options
+    fix: Add restrict and a command="..." (or from=) to service account keys.
+SKA041 git01/deploy:2  SHA256:Qny7eSsjfIupCy19rDI/BzuNji0TdQHTBCVQAFRYoL8
+    Service account key without restrictions: service account deploy key has no options
+    fix: Add restrict and a command="..." (or from=) to service account keys.
+SKA041 mon01/deploy:2  SHA256:Qny7eSsjfIupCy19rDI/BzuNji0TdQHTBCVQAFRYoL8
+    Service account key without restrictions: service account deploy key has no options
+    fix: Add restrict and a command="..." (or from=) to service account keys.
+SKA041 mon01/monitor:2  SHA256:pi8VkiQbBjcWEPN2xh05AmoHrmn/G37l9QSTZQvQS3g
+    Service account key without restrictions: service account monitor key has no options
+    fix: Add restrict and a command="..." (or from=) to service account keys.
+SKA050 web03/frank:2  SHA256:+f443i5jWj3oD0YCN/wkMrSeE/DoGm3n6zTcmRpfhCI
+    expiry-time is in the past: expiry-time="20261115" is before 2026-12-01
+    fix: Remove the stale line; sshd already refuses it.
+SKA051 db01/ops:2  SHA256:dAPWBnkM2BtLghXAfSndyNzeIgqbnyRgy3jRFeLoOuQ
+    Temporary key without expiry-time: marked temporary (comment 'temp-key') but no expiry-time
+    fix: Add expiry-time="YYYYMMDD" so the key stops working on its own.
+SKA051 web04/frank:2  SHA256:+f443i5jWj3oD0YCN/wkMrSeE/DoGm3n6zTcmRpfhCI
+    Temporary key without expiry-time: marked temporary (comment 'frank.li@corp.example temp contractor') but no expiry-time
+    fix: Add expiry-time="YYYYMMDD" so the key stops working on its own.
+SKA070 web01/appuser:1  SHA256:NsOruPaCapaTwdS+e5hHT0sX2zFLbztzIckG05Pu8aI
+    Certificate expired: key id 'app-deploy-2026q3', serial 1002: valid before 2026-10-01T00:00:00Z
+    fix: Remove or reissue the certificate.
+SKA072 build01/jenkins:1  SHA256:Ygc88hXyBHTQNT1p7pxaifyqInQ2rlUvlSXp6f13jV8
+    Certificate validity too long: key id 'jenkins-any', serial 1003: valid for 3652 days (limit 365)
+    fix: Issue short-lived certificates (hours to days for users).
+SKA072 mon01/monitor:1  SHA256:X1thGiV0+BNkVP1dBjra9GaZXcUocBMTBEypbhIpWUY
+    Certificate validity too long: key id 'monitor-forever', serial 1004: never expires
+    fix: Issue short-lived certificates (hours to days for users).
+SKA081 db02/root:2  SHA256:Ouj8fD7XC+7eQO6ojossPSE0tDESGXwbN0mMN7pGECM
+    Agent forwarding allowed on an admin account: root key allows agent forwarding (options [from="10.20.0.0/16,!10.20.0.5"])
+    fix: Add restrict or no-agent-forwarding to root and admin keys.
+SKA081 legacy01/admin:2  SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s
+    Agent forwarding allowed on an admin account: admin key allows agent forwarding (options [cert-authority,principals="admin",from="10.20.0.0/16"])
+    fix: Add restrict or no-agent-forwarding to root and admin keys.
+SKA081 legacy01/root:2  SHA256:1u+90pPFINs+nmAjvIRi7VHOHJIxTS1f7DIYYdivI6k
+    Agent forwarding allowed on an admin account: root key allows agent forwarding (options [from="10.20.0.0/16"])
+    fix: Add restrict or no-agent-forwarding to root and admin keys.
+SKA081 legacy01/root:3  SHA256:8A/w4At10f1rYA+Uxv5vh0ZER55omrBCPyX3SAL984k
+    Agent forwarding allowed on an admin account: root key allows agent forwarding (options [none])
+    fix: Add restrict or no-agent-forwarding to root and admin keys.
+SKA081 legacy01/root:4  SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s
+    Agent forwarding allowed on an admin account: root key allows agent forwarding (options [cert-authority])
+    fix: Add restrict or no-agent-forwarding to root and admin keys.
+SKA081 legacy01/root:5  SHA256:YMGdKkczkkU1mmoNuv67ti241kTkFssN74miXN7l7C0
+    Agent forwarding allowed on an admin account: root key allows agent forwarding (options [none])
+    fix: Add restrict or no-agent-forwarding to root and admin keys.
+SKA081 mon01/admin:2  SHA256:Y6Dvv7eEa+yCbxdZf5Z249R8StMZ+CR5dijzqfxogsM
+    Agent forwarding allowed on an admin account: admin key allows agent forwarding (options [none])
+    fix: Add restrict or no-agent-forwarding to root and admin keys.
+SKA081 web01/root:2  SHA256:YU3u0s+pY6+htdwBEQYsgl0c9ouCiEpgAuy7uD24JkA
+    Agent forwarding allowed on an admin account: root key allows agent forwarding (options [none])
+    fix: Add restrict or no-agent-forwarding to root and admin keys.
+
+== LOW (10) ==
+SKA003 build01/henry:2  SHA256:gA2AZ+Lj2Ly21apkRxgRYCN7XIp1YU5O84JhoOah98g
+    RSA key of 2048 bits: RSA 2048 bits
+    fix: Plan a move to Ed25519 or RSA 3072+ at the next rotation.
+SKA003 db01/backup:2  SHA256:UDB0aKaJgdxH2vDEWqDcKaRqRhNVy1ReJ7MOk8s5xuM
+    RSA key of 2048 bits: RSA 2048 bits
+    fix: Plan a move to Ed25519 or RSA 3072+ at the next rotation.
+SKA003 db02/backup:2  SHA256:UDB0aKaJgdxH2vDEWqDcKaRqRhNVy1ReJ7MOk8s5xuM
+    RSA key of 2048 bits: RSA 2048 bits
+    fix: Plan a move to Ed25519 or RSA 3072+ at the next rotation.
+SKA003 git01/grace:3  SHA256:jAc7uAPR1iMfABQspuv+xgJORP1LaNSN4ZzuQBec5uw
+    RSA key of 2048 bits: RSA 2048 bits
+    fix: Plan a move to Ed25519 or RSA 3072+ at the next rotation.
+SKA003 git01/henry:2  SHA256:gA2AZ+Lj2Ly21apkRxgRYCN7XIp1YU5O84JhoOah98g
+    RSA key of 2048 bits: RSA 2048 bits
+    fix: Plan a move to Ed25519 or RSA 3072+ at the next rotation.
+SKA003 legacy01/admin:2  SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s
+    RSA key of 2048 bits: RSA 2048 bits
+    fix: Plan a move to Ed25519 or RSA 3072+ at the next rotation.
+SKA003 legacy01/olivia:2  SHA256:EdeEFa2am9vYHvcfEPJFzuso6sVD4IVXEIZp/kq3XpE
+    RSA key of 2048 bits: RSA 2048 bits
+    fix: Plan a move to Ed25519 or RSA 3072+ at the next rotation.
+SKA003 legacy01/root:4  SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s
+    RSA key of 2048 bits: RSA 2048 bits
+    fix: Plan a move to Ed25519 or RSA 3072+ at the next rotation.
+SKA071 git01/host:1  SHA256:xDIE3v8+5PCu96Z2d0rEDhtPMtr24/471lAXRt/ZFTI
+    Certificate not yet valid: key id 'git01.corp.example', serial 2001: valid after 2026-12-15T00:00:00Z
+    fix: Check the issuing clock and validity window.
+SKA091 web01/bob:3  SHA256:YU3u0s+pY6+htdwBEQYsgl0c9ouCiEpgAuy7uD24JkA
+    Duplicate key in the same file: SHA256:YU3u0s+pY6+htdwBEQYsgl0c9ouCiEpgAuy7uD24JkA appears more than once in web01/bob/authorized_keys
+    fix: Remove the repeated line.
+
+== INFO (45) ==
+SKA004 build01/jenkins:2  SHA256:zKvfI+r3PPW709ZIpd31GPESSloEOYV62CZEBr9mXso
+    ECDSA key: ecdsa-sha2-nistp384, deployed 2 time(s)
+    fix: ECDSA (NIST curves) is acceptable; Ed25519 is the usual default for new keys.
+SKA004 db01/carol:2  SHA256:VbRun2m9bicfDksPDbTvZ3CPbD8ui9DHeTuTCGRx4sg
+    ECDSA key: ecdsa-sha2-nistp256, deployed 3 time(s)
+    fix: ECDSA (NIST curves) is acceptable; Ed25519 is the usual default for new keys.
+SKA004 db02/noah:3  SHA256:wo0WXd5XTh3Abasu2oxXJIG4snChNLkeGaEwRtmnVn0
+    ECDSA key: ecdsa-sha2-nistp256, deployed 1 time(s)
+    fix: ECDSA (NIST curves) is acceptable; Ed25519 is the usual default for new keys.
+SKA004 mon01/admin:2  SHA256:Y6Dvv7eEa+yCbxdZf5Z249R8StMZ+CR5dijzqfxogsM
+    ECDSA key: ecdsa-sha2-nistp521, deployed 1 time(s)
+    fix: ECDSA (NIST curves) is acceptable; Ed25519 is the usual default for new keys.
+SKA004 mon01/monitor:2  SHA256:pi8VkiQbBjcWEPN2xh05AmoHrmn/G37l9QSTZQvQS3g
+    ECDSA key: ecdsa-sha2-nistp256, deployed 1 time(s)
+    fix: ECDSA (NIST curves) is acceptable; Ed25519 is the usual default for new keys.
+SKA005 build01/henry:2  SHA256:gA2AZ+Lj2Ly21apkRxgRYCN7XIp1YU5O84JhoOah98g
+    RSA key: SHA-1 use not visible here: ssh-rsa key: SHA-1 versus SHA-2 signatures is negotiated per connection and cannot be read from the key
+    fix: Make sure servers and clients negotiate rsa-sha2-256/512, not ssh-rsa (SHA-1) signatures.
+SKA005 build01/leo:2  SHA256:HQBHAlyGfw99F/gKqg4kHPp1dmoSHakSXcTncOcYnRw
+    RSA key: SHA-1 use not visible here: ssh-rsa key: SHA-1 versus SHA-2 signatures is negotiated per connection and cannot be read from the key
+    fix: Make sure servers and clients negotiate rsa-sha2-256/512, not ssh-rsa (SHA-1) signatures.
+SKA005 db01/backup:2  SHA256:UDB0aKaJgdxH2vDEWqDcKaRqRhNVy1ReJ7MOk8s5xuM
+    RSA key: SHA-1 use not visible here: ssh-rsa key: SHA-1 versus SHA-2 signatures is negotiated per connection and cannot be read from the key
+    fix: Make sure servers and clients negotiate rsa-sha2-256/512, not ssh-rsa (SHA-1) signatures.
+SKA005 db02/mia:3  SHA256:eUXl9lZw6FBiaIdxSxSiXAfmI9/9puZyBJ4w+Hd7oTU
+    RSA key: SHA-1 use not visible here: ssh-rsa key: SHA-1 versus SHA-2 signatures is negotiated per connection and cannot be read from the key
+    fix: Make sure servers and clients negotiate rsa-sha2-256/512, not ssh-rsa (SHA-1) signatures.
+SKA005 git01/grace:3  SHA256:jAc7uAPR1iMfABQspuv+xgJORP1LaNSN4ZzuQBec5uw
+    RSA key: SHA-1 use not visible here: ssh-rsa key: SHA-1 versus SHA-2 signatures is negotiated per connection and cannot be read from the key
+    fix: Make sure servers and clients negotiate rsa-sha2-256/512, not ssh-rsa (SHA-1) signatures.
+SKA005 legacy01/admin:2  SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s
+    RSA key: SHA-1 use not visible here: ssh-rsa key: SHA-1 versus SHA-2 signatures is negotiated per connection and cannot be read from the key
+    fix: Make sure servers and clients negotiate rsa-sha2-256/512, not ssh-rsa (SHA-1) signatures.
+SKA005 legacy01/olivia:2  SHA256:EdeEFa2am9vYHvcfEPJFzuso6sVD4IVXEIZp/kq3XpE
+    RSA key: SHA-1 use not visible here: ssh-rsa key: SHA-1 versus SHA-2 signatures is negotiated per connection and cannot be read from the key
+    fix: Make sure servers and clients negotiate rsa-sha2-256/512, not ssh-rsa (SHA-1) signatures.
+SKA005 legacy01/oracle:2  SHA256:3I/DpSb70Moczj4d5EKDoYHB24mvSb1+xvD7g3dAcFs
+    RSA key: SHA-1 use not visible here: ssh-rsa key: SHA-1 versus SHA-2 signatures is negotiated per connection and cannot be read from the key
+    fix: Make sure servers and clients negotiate rsa-sha2-256/512, not ssh-rsa (SHA-1) signatures.
+SKA005 web01/bob:2  SHA256:YU3u0s+pY6+htdwBEQYsgl0c9ouCiEpgAuy7uD24JkA
+    RSA key: SHA-1 use not visible here: ssh-rsa key: SHA-1 versus SHA-2 signatures is negotiated per connection and cannot be read from the key
+    fix: Make sure servers and clients negotiate rsa-sha2-256/512, not ssh-rsa (SHA-1) signatures.
+SKA060 bastion01/ops:2  SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM
+    Trusted certificate authority: ED25519 CA SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM trusted for ops@bastion01, principals="ops,sre"
+    fix: Confirm this CA is expected on this host and add principals= to limit it.
+SKA060 legacy01/admin:2  SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s
+    Trusted certificate authority: RSA CA SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s trusted for admin@legacy01, principals="admin"
+    fix: Confirm this CA is expected on this host and add principals= to limit it.
+SKA060 legacy01/root:4  SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s
+    Trusted certificate authority: RSA CA SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s trusted for root@legacy01, no principals= limit
+    fix: Confirm this CA is expected on this host and add principals= to limit it.
+SKA060 web01/appuser:2  SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM
+    Trusted certificate authority: ED25519 CA SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM trusted for appuser@web01, principals="app-deploy"
+    fix: Confirm this CA is expected on this host and add principals= to limit it.
+SKA060 web02/appuser:2  SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM
+    Trusted certificate authority: ED25519 CA SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM trusted for appuser@web02, principals="app-deploy"
+    fix: Confirm this CA is expected on this host and add principals= to limit it.
+SKA060 web03/appuser:2  SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM
+    Trusted certificate authority: ED25519 CA SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM trusted for appuser@web03, principals="app-deploy"
+    fix: Confirm this CA is expected on this host and add principals= to limit it.
+SKA060 web04/appuser:2  SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM
+    Trusted certificate authority: ED25519 CA SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM trusted for appuser@web04, principals="app-deploy"
+    fix: Confirm this CA is expected on this host and add principals= to limit it.
+SKA090 (unknown)/(unknown):1  SHA256:gjXWtsE46z7wGTuRnFdmr4dZCE9Y8stt5pxeEQgleCk
+    Comment holds an email-like owner hint: comment hints pat.lopez@corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 (unknown)/(unknown):1  SHA256:1u+90pPFINs+nmAjvIRi7VHOHJIxTS1f7DIYYdivI6k
+    Comment holds an email-like owner hint: comment hints olivia.reed@corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 backup01/kara:2  SHA256:NjCoZCMi5vh8816zmqfdqTurgN6FEd2CaT5oHLehGfw
+    Comment holds an email-like owner hint: comment hints kara.singh@corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 bastion01/alice:2  SHA256:wK3vyk5cVIQ2YZizeEXi0zf071IRAN7yYU9I/eNXPXQ
+    Comment holds an email-like owner hint: comment hints alice.nguyen@corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 bastion01/erin:2  SHA256:q2d5o2R7Kqw8g83ZLIYD6CYDg6dES2gQH747bqxD1Ao
+    Comment holds an email-like owner hint: comment hints erin.walsh@corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 bastion01/grace:2  SHA256:ainq/2xV1rTs/xcvpq6jY7ErpmQTWouqVVNUa6AsOks
+    Comment holds an email-like owner hint: comment hints grace.park@corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 build01/ansible:2  SHA256:8A/w4At10f1rYA+Uxv5vh0ZER55omrBCPyX3SAL984k
+    Comment holds an email-like owner hint: comment hints ansible@bastion01.corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 build01/henry:2  SHA256:gA2AZ+Lj2Ly21apkRxgRYCN7XIp1YU5O84JhoOah98g
+    Comment holds an email-like owner hint: comment hints henry.adams@corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 build01/ivy:2  SHA256:UPJjuKmCQ5IOzPnuo7hyyIsK9ds0PlSvHufgz4jx/tk
+    Comment holds an email-like owner hint: comment hints ivy.chen@corp.example, jack.moore@corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 build01/jenkins:2  SHA256:zKvfI+r3PPW709ZIpd31GPESSloEOYV62CZEBr9mXso
+    Comment holds an email-like owner hint: comment hints jenkins@build01.corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 build01/leo:2  SHA256:HQBHAlyGfw99F/gKqg4kHPp1dmoSHakSXcTncOcYnRw
+    Comment holds an email-like owner hint: comment hints leo.rossi@corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 build01/leo:3  SHA256:2cb6PU7w4AZsIV0sAvYehWLAYx+Psbrfmw1MC7e1aEs
+    Comment holds an email-like owner hint: comment hints leo.rossi@corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 db01/backup:2  SHA256:UDB0aKaJgdxH2vDEWqDcKaRqRhNVy1ReJ7MOk8s5xuM
+    Comment holds an email-like owner hint: comment hints backup@backup01.corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 db01/carol:2  SHA256:VbRun2m9bicfDksPDbTvZ3CPbD8ui9DHeTuTCGRx4sg
+    Comment holds an email-like owner hint: comment hints carol.diaz@corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 db01/dan:2  SHA256:Ouj8fD7XC+7eQO6ojossPSE0tDESGXwbN0mMN7pGECM
+    Comment holds an email-like owner hint: comment hints dan.kim@corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 db01/deploy:2  SHA256:Qny7eSsjfIupCy19rDI/BzuNji0TdQHTBCVQAFRYoL8
+    Comment holds an email-like owner hint: comment hints deploy@build01.corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 db01/monitor:2  SHA256:GMy+22eL+Rc4Jmh9Rjlg12wAOEZhHVFIGXBqZUHUYg0
+    Comment holds an email-like owner hint: comment hints monitor@mon01.corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 db01/svc-report:2  SHA256:XvQwgz2XyTNkGOB6axoInALR6IkbafRuPH4eh7Ts2bE
+    Comment holds an email-like owner hint: comment hints svc-report@corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 db02/mia:2  SHA256:y7n7QEWMxBtop6vNOIxvdLDQizgzqgTZqgZBQrLF8UM
+    Comment holds an email-like owner hint: comment hints mia.ward@corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 legacy01/olivia:2  SHA256:EdeEFa2am9vYHvcfEPJFzuso6sVD4IVXEIZp/kq3XpE
+    Comment holds an email-like owner hint: comment hints olivia.reed@corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 mon01/monitor:2  SHA256:pi8VkiQbBjcWEPN2xh05AmoHrmn/G37l9QSTZQvQS3g
+    Comment holds an email-like owner hint: comment hints monitor@mon01.corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 web01/bob:2  SHA256:YU3u0s+pY6+htdwBEQYsgl0c9ouCiEpgAuy7uD24JkA
+    Comment holds an email-like owner hint: comment hints bob.ortiz@corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 web02/jack:3  SHA256:lZB0TGREkATraTPUk0nABE/tup4xCuVFFvtPZ5eNOTs
+    Comment holds an email-like owner hint: comment hints jack.moore@corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+SKA090 web03/frank:2  SHA256:+f443i5jWj3oD0YCN/wkMrSeE/DoGm3n6zTcmRpfhCI
+    Comment holds an email-like owner hint: comment hints frank.li@corp.example (not validated)
+    fix: Hints are not proof of ownership; confirm against the roster.
+
+== KEY INVENTORY (40) ==
+SHA256:+f443i5jWj3oD0YCN/wkMrSeE/DoGm3n6zTcmRpfhCI  ED25519 256  owner frank.li [left, age 91d]  2 deployment(s) on 2 host(s)
+SHA256:1u+90pPFINs+nmAjvIRi7VHOHJIxTS1f7DIYYdivI6k  ED25519 256  owner olivia.reed [active, age 908d]  3 deployment(s) on 3 host(s)
+SHA256:2cb6PU7w4AZsIV0sAvYehWLAYx+Psbrfmw1MC7e1aEs  ED25519 256  owner leo.rossi [active, age 183d]  1 deployment(s) on 1 host(s)
+SHA256:3I/DpSb70Moczj4d5EKDoYHB24mvSb1+xvD7g3dAcFs  RSA 1024  owner (unknown) [unknown]  1 deployment(s) on 1 host(s)
+SHA256:4VhG9G8UQs08NhWXMjmI/mB+hVvHIDWJnLfp1pD2fY8  ED25519 256  owner noah.blake [active, age 575d]  1 deployment(s) on 1 host(s)
+SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM  ED25519 256  owner ssh-ca [active, age 699d]  5 deployment(s) on 5 host(s)
+SHA256:8A/w4At10f1rYA+Uxv5vh0ZER55omrBCPyX3SAL984k  ED25519 256  owner svc-ansible [active, age 1065d]  7 deployment(s) on 7 host(s)
+SHA256:D/ecDHKaWvDE0Fz8nar7BWQBfPCK88TCADFuNKGE2f4  ECDSA-SK 256  owner erin.walsh [active, age 376d]  1 deployment(s) on 1 host(s)
+SHA256:EdeEFa2am9vYHvcfEPJFzuso6sVD4IVXEIZp/kq3XpE  RSA 2048  owner olivia.reed [left, age 3224d]  1 deployment(s) on 1 host(s)
+SHA256:GMy+22eL+Rc4Jmh9Rjlg12wAOEZhHVFIGXBqZUHUYg0  ED25519 256  owner svc-monitor [active, age 1369d]  6 deployment(s) on 6 host(s)
+SHA256:HQBHAlyGfw99F/gKqg4kHPp1dmoSHakSXcTncOcYnRw  RSA 3072  owner leo.rossi [active, age 1450d]  1 deployment(s) on 1 host(s)
+SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s  RSA 2048  owner ssh-ca-2019 [left, age 2891d]  2 deployment(s) on 1 host(s)
+SHA256:NjCoZCMi5vh8816zmqfdqTurgN6FEd2CaT5oHLehGfw  ED25519 256  owner kara.singh [active, age 1179d]  2 deployment(s) on 2 host(s)
+SHA256:Ouj8fD7XC+7eQO6ojossPSE0tDESGXwbN0mMN7pGECM  ED25519 256  owner dan.kim [left, age 1688d]  2 deployment(s) on 2 host(s)
+SHA256:Qny7eSsjfIupCy19rDI/BzuNji0TdQHTBCVQAFRYoL8  ED25519 256  owner svc-deploy [active, age 1306d]  8 deployment(s) on 8 host(s)
+SHA256:Rwth21LkJKEitdbj2bUoCspb4Cz4lH/hHljRi5jDuKY  ED25519 256  owner ivy.chen [active, age 512d]  1 deployment(s) on 1 host(s)
+SHA256:UDB0aKaJgdxH2vDEWqDcKaRqRhNVy1ReJ7MOk8s5xuM  RSA 2048  owner svc-backup [active, age 2526d]  2 deployment(s) on 2 host(s)
+SHA256:UPJjuKmCQ5IOzPnuo7hyyIsK9ds0PlSvHufgz4jx/tk  ED25519 256  owner ivy.chen, jack.moore [active, age 750d]  3 deployment(s) on 3 host(s)
+SHA256:VbRun2m9bicfDksPDbTvZ3CPbD8ui9DHeTuTCGRx4sg  ECDSA 256  owner carol.diaz [active, age 1422d]  3 deployment(s) on 2 host(s)
+SHA256:XvQwgz2XyTNkGOB6axoInALR6IkbafRuPH4eh7Ts2bE  ED25519 256  owner (unknown) [unknown]  1 deployment(s) on 1 host(s)
+SHA256:Y6Dvv7eEa+yCbxdZf5Z249R8StMZ+CR5dijzqfxogsM  ECDSA 521  owner (unknown) [unknown]  1 deployment(s) on 1 host(s)
+SHA256:YMGdKkczkkU1mmoNuv67ti241kTkFssN74miXN7l7C0  DSA 1024  owner (unknown) [unknown]  1 deployment(s) on 1 host(s)
+SHA256:YU3u0s+pY6+htdwBEQYsgl0c9ouCiEpgAuy7uD24JkA  RSA 4096  owner bob.ortiz [active, age 1996d]  4 deployment(s) on 2 host(s)
+SHA256:ainq/2xV1rTs/xcvpq6jY7ErpmQTWouqVVNUa6AsOks  ED25519 256  owner grace.park [active, age 1023d]  2 deployment(s) on 2 host(s)
+SHA256:dAPWBnkM2BtLghXAfSndyNzeIgqbnyRgy3jRFeLoOuQ  ED25519 256  owner (unknown) [unknown]  1 deployment(s) on 1 host(s)
+SHA256:eUXl9lZw6FBiaIdxSxSiXAfmI9/9puZyBJ4w+Hd7oTU  RSA 3072  owner mia.ward [active, age 1369d]  1 deployment(s) on 1 host(s)
+SHA256:gA2AZ+Lj2Ly21apkRxgRYCN7XIp1YU5O84JhoOah98g  RSA 2048  owner henry.adams [left, age 2248d]  2 deployment(s) on 2 host(s)
+SHA256:gjXWtsE46z7wGTuRnFdmr4dZCE9Y8stt5pxeEQgleCk  ED25519 256  owner pat.lopez [active, age 3d]  1 deployment(s) on 1 host(s)
+SHA256:jAc7uAPR1iMfABQspuv+xgJORP1LaNSN4ZzuQBec5uw  RSA 2048  owner grace.park [active, age 2742d]  1 deployment(s) on 1 host(s)
+SHA256:lZB0TGREkATraTPUk0nABE/tup4xCuVFFvtPZ5eNOTs  ED25519 256  owner jack.moore [active, age 365d]  1 deployment(s) on 1 host(s)
+SHA256:pSeE8R6sgJowOcMTM+UDMenbnvhFZMkZkTixSp621PQ  ED25519 256  owner (unknown) [unknown]  1 deployment(s) on 1 host(s)
+SHA256:pi8VkiQbBjcWEPN2xh05AmoHrmn/G37l9QSTZQvQS3g  ECDSA 256  owner (unknown) [unknown]  1 deployment(s) on 1 host(s)
+SHA256:q2d5o2R7Kqw8g83ZLIYD6CYDg6dES2gQH747bqxD1Ao  ED25519 256  owner erin.walsh [active, age 852d]  2 deployment(s) on 2 host(s)
+SHA256:rTOW/yxcKXN0UunHkabUVUh79BVaDYm0+z0uJ5rrxtY  ED25519-SK 256  owner kara.singh [active, age 273d]  1 deployment(s) on 1 host(s)
+SHA256:u8OReirx552VtgsPAqorcZebh7chbzu91RqGkGoDVlQ  ED25519-SK 256  owner alice.nguyen [active, age 294d]  1 deployment(s) on 1 host(s)
+SHA256:wK3vyk5cVIQ2YZizeEXi0zf071IRAN7yYU9I/eNXPXQ  ED25519 256  owner alice.nguyen [active, age 639d]  6 deployment(s) on 5 host(s)
+SHA256:wo0WXd5XTh3Abasu2oxXJIG4snChNLkeGaEwRtmnVn0  ECDSA 256  owner noah.blake [active, age 315d]  1 deployment(s) on 1 host(s)
+SHA256:y7n7QEWMxBtop6vNOIxvdLDQizgzqgTZqgZBQrLF8UM  ED25519 256  owner mia.ward [active, age 971d]  1 deployment(s) on 1 host(s)
+SHA256:yPbQHHoHwUMD2COeVAEtCFthGp6oyhg8iZikdasyfoQ  ED25519 256  owner (unknown) [unknown]  1 deployment(s) on 1 host(s)
+SHA256:zKvfI+r3PPW709ZIpd31GPESSloEOYV62CZEBr9mXso  ECDSA 384  owner svc-jenkins [active, age 1763d]  2 deployment(s) on 2 host(s)
+
+== TRUSTED CAs BY HOST ==
+bastion01/ops: SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM (ssh-ed25519) principals="ops,sre"
+legacy01/admin: SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s (ssh-rsa) principals="admin"
+legacy01/root: SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s (ssh-rsa)
+web01/appuser: SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM (ssh-ed25519) principals="app-deploy"
+web02/appuser: SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM (ssh-ed25519) principals="app-deploy"
+web03/appuser: SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM (ssh-ed25519) principals="app-deploy"
+web04/appuser: SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM (ssh-ed25519) principals="app-deploy"
+
+== CERTIFICATES ==
+bastion01/erin: user cert 'erin.walsh@corp.example' serial 1001 principals erin,sre 2026-11-30T00:00:00Z -> 2026-12-02T00:00:00Z CA SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM
+build01/jenkins: user cert 'jenkins-any' serial 1003 principals (any) 2026-01-01T00:00:00Z -> 2036-01-01T00:00:00Z CA SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM
+git01/host: host cert 'git01.corp.example' serial 2001 principals git01.corp.example 2026-12-15T00:00:00Z -> 2027-06-15T00:00:00Z CA SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM
+mon01/monitor: user cert 'monitor-forever' serial 1004 principals monitor always -> forever CA SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM
+web01/appuser: user cert 'app-deploy-2026q3' serial 1002 principals app-deploy 2026-07-01T00:00:00Z -> 2026-10-01T00:00:00Z CA SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM

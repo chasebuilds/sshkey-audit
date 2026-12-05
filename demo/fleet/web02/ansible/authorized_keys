@@ -1,0 +1,2 @@
+# collected 2026-12-01 from web02.corp.example (synthetic demo data)
+from="10.20.0.10" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDm+a8s5VqNKGzKuLuoAezfMHXXojyPb+KssCnOPgIUl ansible@bastion01.corp.example

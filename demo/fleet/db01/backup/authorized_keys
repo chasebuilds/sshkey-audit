@@ -1,0 +1,2 @@
+# collected 2026-12-01 from db01.corp.example (synthetic demo data)
+command="/usr/bin/rrsync -ro /var/lib",restrict,from="10.30.0.10" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDTxgHo4AWIO2ihlmQ9SQONkppvutlDX8PS89E5tEkvGaxF+vSvowP+GZC+BxYHjP0eJ9xfa9U/N2SO2LBRQUV4riElOMu94JqrqRFSErkAJla9IyonbyfMwcAw+hR5ih00uf/SWWnTYjcH/ME6AZ0hyL7XfV3+7XjgpfM5JJR4ZiIdvJGRY+WEsRMLV6ALwNOrHJffMi9V7PTRBclab54drJNhEH3hf/FR1FzzflLUinM6hB9TM9S/XsoRgc5kiw52o0m4j9tvBYN5Z3rECMmA+AdCifc9GViTOTVHCnQBaaflY+Lu/W+X/s3ND/3jsd7v2U4D2K5SDvESyo4FDwK5 backup@backup01.corp.example

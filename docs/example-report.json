@@ -1,0 +1,3698 @@
+{
+  "tool": "sshkey-audit",
+  "as_of": "2026-12-01",
+  "root": "fleet",
+  "roster": true,
+  "signatures_verified": false,
+  "stats": {
+    "files": 80,
+    "lines": 94,
+    "valid_lines": 90,
+    "invalid_lines": 4,
+    "unique_keys": 40,
+    "hosts": 12,
+    "accounts": 73,
+    "certificates": 5,
+    "trusted_cas": 2
+  },
+  "counts": {
+    "high": 21,
+    "medium": 36,
+    "low": 10,
+    "info": 45
+  },
+  "findings": [
+    {
+      "id": "SKA001",
+      "severity": "high",
+      "title": "DSA key",
+      "host": "legacy01",
+      "user": "root",
+      "line": 5,
+      "fingerprint": "SHA256:YMGdKkczkkU1mmoNuv67ti241kTkFssN74miXN7l7C0",
+      "evidence": "ssh-dss key, 1024 bits",
+      "fix": "Replace with an Ed25519 key. OpenSSH disables ssh-dss by default and has removed DSA support.",
+      "source": "legacy01/root/authorized_keys"
+    },
+    {
+      "id": "SKA002",
+      "severity": "high",
+      "title": "RSA key under 2048 bits",
+      "host": "legacy01",
+      "user": "oracle",
+      "line": 2,
+      "fingerprint": "SHA256:3I/DpSb70Moczj4d5EKDoYHB24mvSb1+xvD7g3dAcFs",
+      "evidence": "RSA 1024 bits",
+      "fix": "Replace with Ed25519 (or RSA 3072+ where Ed25519 is not supported).",
+      "source": "legacy01/oracle/authorized_keys"
+    },
+    {
+      "id": "SKA010",
+      "severity": "high",
+      "title": "Key data does not decode",
+      "host": "legacy01",
+      "user": "appuser",
+      "line": 2,
+      "fingerprint": "",
+      "evidence": "truncated: wanted 32 bytes at offset 19, have 11",
+      "fix": "Fix or remove the line; sshd cannot use it.",
+      "source": "legacy01/appuser/authorized_keys"
+    },
+    {
+      "id": "SKA011",
+      "severity": "high",
+      "title": "Key type does not match the blob",
+      "host": "web04",
+      "user": "root",
+      "line": 2,
+      "fingerprint": "SHA256:2cb6PU7w4AZsIV0sAvYehWLAYx+Psbrfmw1MC7e1aEs",
+      "evidence": "line says 'ssh-rsa' but the blob contains 'ssh-ed25519'",
+      "fix": "Correct the key type or replace the line with the real public key.",
+      "source": "web04/root/authorized_keys"
+    },
+    {
+      "id": "SKA021",
+      "severity": "high",
+      "title": "Same key used by different owners",
+      "host": "*",
+      "user": "*",
+      "line": null,
+      "fingerprint": "SHA256:UPJjuKmCQ5IOzPnuo7hyyIsK9ds0PlSvHufgz4jx/tk",
+      "evidence": "roster owners ivy.chen, jack.moore all match this key",
+      "fix": "Issue separate keys per person; a shared private key cannot be attributed or revoked per person.",
+      "source": ""
+    },
+    {
+      "id": "SKA031",
+      "severity": "high",
+      "title": "Key belongs to someone who has left",
+      "host": "build01",
+      "user": "henry",
+      "line": 2,
+      "fingerprint": "SHA256:gA2AZ+Lj2Ly21apkRxgRYCN7XIp1YU5O84JhoOah98g",
+      "evidence": "owner henry.adams (status left)",
+      "fix": "Remove the key from every host listed and rotate anything it could reach.",
+      "source": "build01/henry/authorized_keys"
+    },
+    {
+      "id": "SKA031",
+      "severity": "high",
+      "title": "Key belongs to someone who has left",
+      "host": "db01",
+      "user": "dan",
+      "line": 2,
+      "fingerprint": "SHA256:Ouj8fD7XC+7eQO6ojossPSE0tDESGXwbN0mMN7pGECM",
+      "evidence": "owner dan.kim (status left)",
+      "fix": "Remove the key from every host listed and rotate anything it could reach.",
+      "source": "db01/dan/authorized_keys"
+    },
+    {
+      "id": "SKA031",
+      "severity": "high",
+      "title": "Key belongs to someone who has left",
+      "host": "db02",
+      "user": "root",
+      "line": 2,
+      "fingerprint": "SHA256:Ouj8fD7XC+7eQO6ojossPSE0tDESGXwbN0mMN7pGECM",
+      "evidence": "owner dan.kim (status left)",
+      "fix": "Remove the key from every host listed and rotate anything it could reach.",
+      "source": "db02/root/authorized_keys"
+    },
+    {
+      "id": "SKA031",
+      "severity": "high",
+      "title": "Key belongs to someone who has left",
+      "host": "git01",
+      "user": "henry",
+      "line": 2,
+      "fingerprint": "SHA256:gA2AZ+Lj2Ly21apkRxgRYCN7XIp1YU5O84JhoOah98g",
+      "evidence": "owner henry.adams (status left)",
+      "fix": "Remove the key from every host listed and rotate anything it could reach.",
+      "source": "git01/henry/authorized_keys"
+    },
+    {
+      "id": "SKA031",
+      "severity": "high",
+      "title": "Key belongs to someone who has left",
+      "host": "legacy01",
+      "user": "admin",
+      "line": 2,
+      "fingerprint": "SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s",
+      "evidence": "owner ssh-ca-2019 (status left)",
+      "fix": "Remove the key from every host listed and rotate anything it could reach.",
+      "source": "legacy01/admin/authorized_keys"
+    },
+    {
+      "id": "SKA031",
+      "severity": "high",
+      "title": "Key belongs to someone who has left",
+      "host": "legacy01",
+      "user": "olivia",
+      "line": 2,
+      "fingerprint": "SHA256:EdeEFa2am9vYHvcfEPJFzuso6sVD4IVXEIZp/kq3XpE",
+      "evidence": "owner olivia.reed (status left)",
+      "fix": "Remove the key from every host listed and rotate anything it could reach.",
+      "source": "legacy01/olivia/authorized_keys"
+    },
+    {
+      "id": "SKA031",
+      "severity": "high",
+      "title": "Key belongs to someone who has left",
+      "host": "legacy01",
+      "user": "root",
+      "line": 4,
+      "fingerprint": "SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s",
+      "evidence": "owner ssh-ca-2019 (status left)",
+      "fix": "Remove the key from every host listed and rotate anything it could reach.",
+      "source": "legacy01/root/authorized_keys"
+    },
+    {
+      "id": "SKA031",
+      "severity": "high",
+      "title": "Key belongs to someone who has left",
+      "host": "web03",
+      "user": "frank",
+      "line": 2,
+      "fingerprint": "SHA256:+f443i5jWj3oD0YCN/wkMrSeE/DoGm3n6zTcmRpfhCI",
+      "evidence": "owner frank.li (end date 2026-11-15)",
+      "fix": "Remove the key from every host listed and rotate anything it could reach.",
+      "source": "web03/frank/authorized_keys"
+    },
+    {
+      "id": "SKA031",
+      "severity": "high",
+      "title": "Key belongs to someone who has left",
+      "host": "web04",
+      "user": "frank",
+      "line": 2,
+      "fingerprint": "SHA256:+f443i5jWj3oD0YCN/wkMrSeE/DoGm3n6zTcmRpfhCI",
+      "evidence": "owner frank.li (end date 2026-11-15)",
+      "fix": "Remove the key from every host listed and rotate anything it could reach.",
+      "source": "web04/frank/authorized_keys"
+    },
+    {
+      "id": "SKA040",
+      "severity": "high",
+      "title": "Admin account key without from=",
+      "host": "legacy01",
+      "user": "root",
+      "line": 3,
+      "fingerprint": "SHA256:8A/w4At10f1rYA+Uxv5vh0ZER55omrBCPyX3SAL984k",
+      "evidence": "root key with options [none]",
+      "fix": "Add from=\"<admin network>\" to keys on root and admin accounts.",
+      "source": "legacy01/root/authorized_keys"
+    },
+    {
+      "id": "SKA040",
+      "severity": "high",
+      "title": "Admin account key without from=",
+      "host": "legacy01",
+      "user": "root",
+      "line": 4,
+      "fingerprint": "SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s",
+      "evidence": "root key with options [cert-authority]",
+      "fix": "Add from=\"<admin network>\" to keys on root and admin accounts.",
+      "source": "legacy01/root/authorized_keys"
+    },
+    {
+      "id": "SKA040",
+      "severity": "high",
+      "title": "Admin account key without from=",
+      "host": "legacy01",
+      "user": "root",
+      "line": 5,
+      "fingerprint": "SHA256:YMGdKkczkkU1mmoNuv67ti241kTkFssN74miXN7l7C0",
+      "evidence": "root key with options [none]",
+      "fix": "Add from=\"<admin network>\" to keys on root and admin accounts.",
+      "source": "legacy01/root/authorized_keys"
+    },
+    {
+      "id": "SKA040",
+      "severity": "high",
+      "title": "Admin account key without from=",
+      "host": "mon01",
+      "user": "admin",
+      "line": 2,
+      "fingerprint": "SHA256:Y6Dvv7eEa+yCbxdZf5Z249R8StMZ+CR5dijzqfxogsM",
+      "evidence": "admin key with options [none]",
+      "fix": "Add from=\"<admin network>\" to keys on root and admin accounts.",
+      "source": "mon01/admin/authorized_keys"
+    },
+    {
+      "id": "SKA040",
+      "severity": "high",
+      "title": "Admin account key without from=",
+      "host": "web01",
+      "user": "root",
+      "line": 2,
+      "fingerprint": "SHA256:YU3u0s+pY6+htdwBEQYsgl0c9ouCiEpgAuy7uD24JkA",
+      "evidence": "root key with options [none]",
+      "fix": "Add from=\"<admin network>\" to keys on root and admin accounts.",
+      "source": "web01/root/authorized_keys"
+    },
+    {
+      "id": "SKA073",
+      "severity": "high",
+      "title": "Certificate has no principals",
+      "host": "build01",
+      "user": "jenkins",
+      "line": 1,
+      "fingerprint": "SHA256:Ygc88hXyBHTQNT1p7pxaifyqInQ2rlUvlSXp6f13jV8",
+      "evidence": "key id 'jenkins-any', serial 1003: user certificate with no principals (valid for any user)",
+      "fix": "Reissue with explicit principals; an empty list means any principal of that type.",
+      "source": "build01/jenkins/id_ed25519-cert.pub"
+    },
+    {
+      "id": "SKA080",
+      "severity": "high",
+      "title": "Permissive forwarding option",
+      "host": "git01",
+      "user": "git",
+      "line": 2,
+      "fingerprint": "SHA256:zKvfI+r3PPW709ZIpd31GPESSloEOYV62CZEBr9mXso",
+      "evidence": "permitopen=\"*:*\" allows any host and port",
+      "fix": "Limit permitopen/permitlisten to the exact host:port needed, or use restrict.",
+      "source": "git01/git/authorized_keys"
+    },
+    {
+      "id": "SKA012",
+      "severity": "medium",
+      "title": "Invalid authorized_keys line",
+      "host": "git01",
+      "user": "git",
+      "line": 3,
+      "fingerprint": "",
+      "evidence": "unknown option 'allow-everything'; sshd skips the whole line",
+      "fix": "Fix the options syntax; sshd skips lines it cannot parse.",
+      "source": "git01/git/authorized_keys"
+    },
+    {
+      "id": "SKA012",
+      "severity": "medium",
+      "title": "Invalid authorized_keys line",
+      "host": "web02",
+      "user": "www-data",
+      "line": 2,
+      "fingerprint": "",
+      "evidence": "unterminated double quote in options",
+      "fix": "Fix the options syntax; sshd skips lines it cannot parse.",
+      "source": "web02/www-data/authorized_keys"
+    },
+    {
+      "id": "SKA020",
+      "severity": "medium",
+      "title": "Key deployed widely (sprawl)",
+      "host": "*",
+      "user": "*",
+      "line": null,
+      "fingerprint": "SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM",
+      "evidence": "5 accounts on 5 hosts: bastion01, web01, web02, web03, web04",
+      "fix": "Give each person or service its own key and remove the shared copies.",
+      "source": ""
+    },
+    {
+      "id": "SKA020",
+      "severity": "medium",
+      "title": "Key deployed widely (sprawl)",
+      "host": "*",
+      "user": "*",
+      "line": null,
+      "fingerprint": "SHA256:8A/w4At10f1rYA+Uxv5vh0ZER55omrBCPyX3SAL984k",
+      "evidence": "7 accounts on 7 hosts: build01, db01, db02, legacy01, mon01, web01, web02",
+      "fix": "Give each person or service its own key and remove the shared copies.",
+      "source": ""
+    },
+    {
+      "id": "SKA020",
+      "severity": "medium",
+      "title": "Key deployed widely (sprawl)",
+      "host": "*",
+      "user": "*",
+      "line": null,
+      "fingerprint": "SHA256:GMy+22eL+Rc4Jmh9Rjlg12wAOEZhHVFIGXBqZUHUYg0",
+      "evidence": "6 accounts on 6 hosts: db01, db02, web01, web02, web03, web04",
+      "fix": "Give each person or service its own key and remove the shared copies.",
+      "source": ""
+    },
+    {
+      "id": "SKA020",
+      "severity": "medium",
+      "title": "Key deployed widely (sprawl)",
+      "host": "*",
+      "user": "*",
+      "line": null,
+      "fingerprint": "SHA256:Qny7eSsjfIupCy19rDI/BzuNji0TdQHTBCVQAFRYoL8",
+      "evidence": "8 accounts on 8 hosts: db01, db02, git01, mon01, web01, web02, web03, web04",
+      "fix": "Give each person or service its own key and remove the shared copies.",
+      "source": ""
+    },
+    {
+      "id": "SKA020",
+      "severity": "medium",
+      "title": "Key deployed widely (sprawl)",
+      "host": "*",
+      "user": "*",
+      "line": null,
+      "fingerprint": "SHA256:wK3vyk5cVIQ2YZizeEXi0zf071IRAN7yYU9I/eNXPXQ",
+      "evidence": "6 accounts on 5 hosts: bastion01, web01, web02, web03, web04",
+      "fix": "Give each person or service its own key and remove the shared copies.",
+      "source": ""
+    },
+    {
+      "id": "SKA030",
+      "severity": "medium",
+      "title": "Key not in the owner roster",
+      "host": "*",
+      "user": "*",
+      "line": null,
+      "fingerprint": "SHA256:3I/DpSb70Moczj4d5EKDoYHB24mvSb1+xvD7g3dAcFs",
+      "evidence": "RSA key, comments ['old build box'], on 1 account(s)",
+      "fix": "Find the owner and add the key to the roster, or remove it.",
+      "source": ""
+    },
+    {
+      "id": "SKA030",
+      "severity": "medium",
+      "title": "Key not in the owner roster",
+      "host": "*",
+      "user": "*",
+      "line": null,
+      "fingerprint": "SHA256:XvQwgz2XyTNkGOB6axoInALR6IkbafRuPH4eh7Ts2bE",
+      "evidence": "ED25519 key, comments ['svc-report@corp.example'], on 1 account(s)",
+      "fix": "Find the owner and add the key to the roster, or remove it.",
+      "source": ""
+    },
+    {
+      "id": "SKA030",
+      "severity": "medium",
+      "title": "Key not in the owner roster",
+      "host": "*",
+      "user": "*",
+      "line": null,
+      "fingerprint": "SHA256:Y6Dvv7eEa+yCbxdZf5Z249R8StMZ+CR5dijzqfxogsM",
+      "evidence": "ECDSA key, comments ['(none)'], on 1 account(s)",
+      "fix": "Find the owner and add the key to the roster, or remove it.",
+      "source": ""
+    },
+    {
+      "id": "SKA030",
+      "severity": "medium",
+      "title": "Key not in the owner roster",
+      "host": "*",
+      "user": "*",
+      "line": null,
+      "fingerprint": "SHA256:YMGdKkczkkU1mmoNuv67ti241kTkFssN74miXN7l7C0",
+      "evidence": "DSA key, comments ['legacy-admin'], on 1 account(s)",
+      "fix": "Find the owner and add the key to the roster, or remove it.",
+      "source": ""
+    },
+    {
+      "id": "SKA030",
+      "severity": "medium",
+      "title": "Key not in the owner roster",
+      "host": "*",
+      "user": "*",
+      "line": null,
+      "fingerprint": "SHA256:dAPWBnkM2BtLghXAfSndyNzeIgqbnyRgy3jRFeLoOuQ",
+      "evidence": "ED25519 key, comments ['temp-key'], on 1 account(s)",
+      "fix": "Find the owner and add the key to the roster, or remove it.",
+      "source": ""
+    },
+    {
+      "id": "SKA030",
+      "severity": "medium",
+      "title": "Key not in the owner roster",
+      "host": "*",
+      "user": "*",
+      "line": null,
+      "fingerprint": "SHA256:pSeE8R6sgJowOcMTM+UDMenbnvhFZMkZkTixSp621PQ",
+      "evidence": "ED25519 key, comments ['ubuntu@ip-10-0-3-7'], on 1 account(s)",
+      "fix": "Find the owner and add the key to the roster, or remove it.",
+      "source": ""
+    },
+    {
+      "id": "SKA030",
+      "severity": "medium",
+      "title": "Key not in the owner roster",
+      "host": "*",
+      "user": "*",
+      "line": null,
+      "fingerprint": "SHA256:pi8VkiQbBjcWEPN2xh05AmoHrmn/G37l9QSTZQvQS3g",
+      "evidence": "ECDSA key, comments ['monitor@mon01.corp.example old'], on 1 account(s)",
+      "fix": "Find the owner and add the key to the roster, or remove it.",
+      "source": ""
+    },
+    {
+      "id": "SKA030",
+      "severity": "medium",
+      "title": "Key not in the owner roster",
+      "host": "*",
+      "user": "*",
+      "line": null,
+      "fingerprint": "SHA256:yPbQHHoHwUMD2COeVAEtCFthGp6oyhg8iZikdasyfoQ",
+      "evidence": "ED25519 key, comments ['old laptop'], on 1 account(s)",
+      "fix": "Find the owner and add the key to the roster, or remove it.",
+      "source": ""
+    },
+    {
+      "id": "SKA041",
+      "severity": "medium",
+      "title": "Service account key without restrictions",
+      "host": "build01",
+      "user": "jenkins",
+      "line": 2,
+      "fingerprint": "SHA256:zKvfI+r3PPW709ZIpd31GPESSloEOYV62CZEBr9mXso",
+      "evidence": "service account jenkins key has no options",
+      "fix": "Add restrict and a command=\"...\" (or from=) to service account keys.",
+      "source": "build01/jenkins/authorized_keys"
+    },
+    {
+      "id": "SKA041",
+      "severity": "medium",
+      "title": "Service account key without restrictions",
+      "host": "db01",
+      "user": "deploy",
+      "line": 2,
+      "fingerprint": "SHA256:Qny7eSsjfIupCy19rDI/BzuNji0TdQHTBCVQAFRYoL8",
+      "evidence": "service account deploy key has no options",
+      "fix": "Add restrict and a command=\"...\" (or from=) to service account keys.",
+      "source": "db01/deploy/authorized_keys"
+    },
+    {
+      "id": "SKA041",
+      "severity": "medium",
+      "title": "Service account key without restrictions",
+      "host": "db01",
+      "user": "svc-report",
+      "line": 2,
+      "fingerprint": "SHA256:XvQwgz2XyTNkGOB6axoInALR6IkbafRuPH4eh7Ts2bE",
+      "evidence": "service account svc-report key has no options",
+      "fix": "Add restrict and a command=\"...\" (or from=) to service account keys.",
+      "source": "db01/svc-report/authorized_keys"
+    },
+    {
+      "id": "SKA041",
+      "severity": "medium",
+      "title": "Service account key without restrictions",
+      "host": "db02",
+      "user": "deploy",
+      "line": 2,
+      "fingerprint": "SHA256:Qny7eSsjfIupCy19rDI/BzuNji0TdQHTBCVQAFRYoL8",
+      "evidence": "service account deploy key has no options",
+      "fix": "Add restrict and a command=\"...\" (or from=) to service account keys.",
+      "source": "db02/deploy/authorized_keys"
+    },
+    {
+      "id": "SKA041",
+      "severity": "medium",
+      "title": "Service account key without restrictions",
+      "host": "git01",
+      "user": "deploy",
+      "line": 2,
+      "fingerprint": "SHA256:Qny7eSsjfIupCy19rDI/BzuNji0TdQHTBCVQAFRYoL8",
+      "evidence": "service account deploy key has no options",
+      "fix": "Add restrict and a command=\"...\" (or from=) to service account keys.",
+      "source": "git01/deploy/authorized_keys"
+    },
+    {
+      "id": "SKA041",
+      "severity": "medium",
+      "title": "Service account key without restrictions",
+      "host": "mon01",
+      "user": "deploy",
+      "line": 2,
+      "fingerprint": "SHA256:Qny7eSsjfIupCy19rDI/BzuNji0TdQHTBCVQAFRYoL8",
+      "evidence": "service account deploy key has no options",
+      "fix": "Add restrict and a command=\"...\" (or from=) to service account keys.",
+      "source": "mon01/deploy/authorized_keys"
+    },
+    {
+      "id": "SKA041",
+      "severity": "medium",
+      "title": "Service account key without restrictions",
+      "host": "mon01",
+      "user": "monitor",
+      "line": 2,
+      "fingerprint": "SHA256:pi8VkiQbBjcWEPN2xh05AmoHrmn/G37l9QSTZQvQS3g",
+      "evidence": "service account monitor key has no options",
+      "fix": "Add restrict and a command=\"...\" (or from=) to service account keys.",
+      "source": "mon01/monitor/authorized_keys"
+    },
+    {
+      "id": "SKA050",
+      "severity": "medium",
+      "title": "expiry-time is in the past",
+      "host": "web03",
+      "user": "frank",
+      "line": 2,
+      "fingerprint": "SHA256:+f443i5jWj3oD0YCN/wkMrSeE/DoGm3n6zTcmRpfhCI",
+      "evidence": "expiry-time=\"20261115\" is before 2026-12-01",
+      "fix": "Remove the stale line; sshd already refuses it.",
+      "source": "web03/frank/authorized_keys"
+    },
+    {
+      "id": "SKA051",
+      "severity": "medium",
+      "title": "Temporary key without expiry-time",
+      "host": "db01",
+      "user": "ops",
+      "line": 2,
+      "fingerprint": "SHA256:dAPWBnkM2BtLghXAfSndyNzeIgqbnyRgy3jRFeLoOuQ",
+      "evidence": "marked temporary (comment 'temp-key') but no expiry-time",
+      "fix": "Add expiry-time=\"YYYYMMDD\" so the key stops working on its own.",
+      "source": "db01/ops/authorized_keys"
+    },
+    {
+      "id": "SKA051",
+      "severity": "medium",
+      "title": "Temporary key without expiry-time",
+      "host": "web04",
+      "user": "frank",
+      "line": 2,
+      "fingerprint": "SHA256:+f443i5jWj3oD0YCN/wkMrSeE/DoGm3n6zTcmRpfhCI",
+      "evidence": "marked temporary (comment 'frank.li@corp.example temp contractor') but no expiry-time",
+      "fix": "Add expiry-time=\"YYYYMMDD\" so the key stops working on its own.",
+      "source": "web04/frank/authorized_keys"
+    },
+    {
+      "id": "SKA070",
+      "severity": "medium",
+      "title": "Certificate expired",
+      "host": "web01",
+      "user": "appuser",
+      "line": 1,
+      "fingerprint": "SHA256:NsOruPaCapaTwdS+e5hHT0sX2zFLbztzIckG05Pu8aI",
+      "evidence": "key id 'app-deploy-2026q3', serial 1002: valid before 2026-10-01T00:00:00Z",
+      "fix": "Remove or reissue the certificate.",
+      "source": "web01/appuser/id_ed25519-cert.pub"
+    },
+    {
+      "id": "SKA072",
+      "severity": "medium",
+      "title": "Certificate validity too long",
+      "host": "build01",
+      "user": "jenkins",
+      "line": 1,
+      "fingerprint": "SHA256:Ygc88hXyBHTQNT1p7pxaifyqInQ2rlUvlSXp6f13jV8",
+      "evidence": "key id 'jenkins-any', serial 1003: valid for 3652 days (limit 365)",
+      "fix": "Issue short-lived certificates (hours to days for users).",
+      "source": "build01/jenkins/id_ed25519-cert.pub"
+    },
+    {
+      "id": "SKA072",
+      "severity": "medium",
+      "title": "Certificate validity too long",
+      "host": "mon01",
+      "user": "monitor",
+      "line": 1,
+      "fingerprint": "SHA256:X1thGiV0+BNkVP1dBjra9GaZXcUocBMTBEypbhIpWUY",
+      "evidence": "key id 'monitor-forever', serial 1004: never expires",
+      "fix": "Issue short-lived certificates (hours to days for users).",
+      "source": "mon01/monitor/id_ed25519-cert.pub"
+    },
+    {
+      "id": "SKA081",
+      "severity": "medium",
+      "title": "Agent forwarding allowed on an admin account",
+      "host": "db02",
+      "user": "root",
+      "line": 2,
+      "fingerprint": "SHA256:Ouj8fD7XC+7eQO6ojossPSE0tDESGXwbN0mMN7pGECM",
+      "evidence": "root key allows agent forwarding (options [from=\"10.20.0.0/16,!10.20.0.5\"])",
+      "fix": "Add restrict or no-agent-forwarding to root and admin keys.",
+      "source": "db02/root/authorized_keys"
+    },
+    {
+      "id": "SKA081",
+      "severity": "medium",
+      "title": "Agent forwarding allowed on an admin account",
+      "host": "legacy01",
+      "user": "admin",
+      "line": 2,
+      "fingerprint": "SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s",
+      "evidence": "admin key allows agent forwarding (options [cert-authority,principals=\"admin\",from=\"10.20.0.0/16\"])",
+      "fix": "Add restrict or no-agent-forwarding to root and admin keys.",
+      "source": "legacy01/admin/authorized_keys"
+    },
+    {
+      "id": "SKA081",
+      "severity": "medium",
+      "title": "Agent forwarding allowed on an admin account",
+      "host": "legacy01",
+      "user": "root",
+      "line": 2,
+      "fingerprint": "SHA256:1u+90pPFINs+nmAjvIRi7VHOHJIxTS1f7DIYYdivI6k",
+      "evidence": "root key allows agent forwarding (options [from=\"10.20.0.0/16\"])",
+      "fix": "Add restrict or no-agent-forwarding to root and admin keys.",
+      "source": "legacy01/root/authorized_keys"
+    },
+    {
+      "id": "SKA081",
+      "severity": "medium",
+      "title": "Agent forwarding allowed on an admin account",
+      "host": "legacy01",
+      "user": "root",
+      "line": 3,
+      "fingerprint": "SHA256:8A/w4At10f1rYA+Uxv5vh0ZER55omrBCPyX3SAL984k",
+      "evidence": "root key allows agent forwarding (options [none])",
+      "fix": "Add restrict or no-agent-forwarding to root and admin keys.",
+      "source": "legacy01/root/authorized_keys"
+    },
+    {
+      "id": "SKA081",
+      "severity": "medium",
+      "title": "Agent forwarding allowed on an admin account",
+      "host": "legacy01",
+      "user": "root",
+      "line": 4,
+      "fingerprint": "SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s",
+      "evidence": "root key allows agent forwarding (options [cert-authority])",
+      "fix": "Add restrict or no-agent-forwarding to root and admin keys.",
+      "source": "legacy01/root/authorized_keys"
+    },
+    {
+      "id": "SKA081",
+      "severity": "medium",
+      "title": "Agent forwarding allowed on an admin account",
+      "host": "legacy01",
+      "user": "root",
+      "line": 5,
+      "fingerprint": "SHA256:YMGdKkczkkU1mmoNuv67ti241kTkFssN74miXN7l7C0",
+      "evidence": "root key allows agent forwarding (options [none])",
+      "fix": "Add restrict or no-agent-forwarding to root and admin keys.",
+      "source": "legacy01/root/authorized_keys"
+    },
+    {
+      "id": "SKA081",
+      "severity": "medium",
+      "title": "Agent forwarding allowed on an admin account",
+      "host": "mon01",
+      "user": "admin",
+      "line": 2,
+      "fingerprint": "SHA256:Y6Dvv7eEa+yCbxdZf5Z249R8StMZ+CR5dijzqfxogsM",
+      "evidence": "admin key allows agent forwarding (options [none])",
+      "fix": "Add restrict or no-agent-forwarding to root and admin keys.",
+      "source": "mon01/admin/authorized_keys"
+    },
+    {
+      "id": "SKA081",
+      "severity": "medium",
+      "title": "Agent forwarding allowed on an admin account",
+      "host": "web01",
+      "user": "root",
+      "line": 2,
+      "fingerprint": "SHA256:YU3u0s+pY6+htdwBEQYsgl0c9ouCiEpgAuy7uD24JkA",
+      "evidence": "root key allows agent forwarding (options [none])",
+      "fix": "Add restrict or no-agent-forwarding to root and admin keys.",
+      "source": "web01/root/authorized_keys"
+    },
+    {
+      "id": "SKA003",
+      "severity": "low",
+      "title": "RSA key of 2048 bits",
+      "host": "build01",
+      "user": "henry",
+      "line": 2,
+      "fingerprint": "SHA256:gA2AZ+Lj2Ly21apkRxgRYCN7XIp1YU5O84JhoOah98g",
+      "evidence": "RSA 2048 bits",
+      "fix": "Plan a move to Ed25519 or RSA 3072+ at the next rotation.",
+      "source": "build01/henry/authorized_keys"
+    },
+    {
+      "id": "SKA003",
+      "severity": "low",
+      "title": "RSA key of 2048 bits",
+      "host": "db01",
+      "user": "backup",
+      "line": 2,
+      "fingerprint": "SHA256:UDB0aKaJgdxH2vDEWqDcKaRqRhNVy1ReJ7MOk8s5xuM",
+      "evidence": "RSA 2048 bits",
+      "fix": "Plan a move to Ed25519 or RSA 3072+ at the next rotation.",
+      "source": "db01/backup/authorized_keys"
+    },
+    {
+      "id": "SKA003",
+      "severity": "low",
+      "title": "RSA key of 2048 bits",
+      "host": "db02",
+      "user": "backup",
+      "line": 2,
+      "fingerprint": "SHA256:UDB0aKaJgdxH2vDEWqDcKaRqRhNVy1ReJ7MOk8s5xuM",
+      "evidence": "RSA 2048 bits",
+      "fix": "Plan a move to Ed25519 or RSA 3072+ at the next rotation.",
+      "source": "db02/backup/authorized_keys"
+    },
+    {
+      "id": "SKA003",
+      "severity": "low",
+      "title": "RSA key of 2048 bits",
+      "host": "git01",
+      "user": "grace",
+      "line": 3,
+      "fingerprint": "SHA256:jAc7uAPR1iMfABQspuv+xgJORP1LaNSN4ZzuQBec5uw",
+      "evidence": "RSA 2048 bits",
+      "fix": "Plan a move to Ed25519 or RSA 3072+ at the next rotation.",
+      "source": "git01/grace/authorized_keys"
+    },
+    {
+      "id": "SKA003",
+      "severity": "low",
+      "title": "RSA key of 2048 bits",
+      "host": "git01",
+      "user": "henry",
+      "line": 2,
+      "fingerprint": "SHA256:gA2AZ+Lj2Ly21apkRxgRYCN7XIp1YU5O84JhoOah98g",
+      "evidence": "RSA 2048 bits",
+      "fix": "Plan a move to Ed25519 or RSA 3072+ at the next rotation.",
+      "source": "git01/henry/authorized_keys"
+    },
+    {
+      "id": "SKA003",
+      "severity": "low",
+      "title": "RSA key of 2048 bits",
+      "host": "legacy01",
+      "user": "admin",
+      "line": 2,
+      "fingerprint": "SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s",
+      "evidence": "RSA 2048 bits",
+      "fix": "Plan a move to Ed25519 or RSA 3072+ at the next rotation.",
+      "source": "legacy01/admin/authorized_keys"
+    },
+    {
+      "id": "SKA003",
+      "severity": "low",
+      "title": "RSA key of 2048 bits",
+      "host": "legacy01",
+      "user": "olivia",
+      "line": 2,
+      "fingerprint": "SHA256:EdeEFa2am9vYHvcfEPJFzuso6sVD4IVXEIZp/kq3XpE",
+      "evidence": "RSA 2048 bits",
+      "fix": "Plan a move to Ed25519 or RSA 3072+ at the next rotation.",
+      "source": "legacy01/olivia/authorized_keys"
+    },
+    {
+      "id": "SKA003",
+      "severity": "low",
+      "title": "RSA key of 2048 bits",
+      "host": "legacy01",
+      "user": "root",
+      "line": 4,
+      "fingerprint": "SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s",
+      "evidence": "RSA 2048 bits",
+      "fix": "Plan a move to Ed25519 or RSA 3072+ at the next rotation.",
+      "source": "legacy01/root/authorized_keys"
+    },
+    {
+      "id": "SKA071",
+      "severity": "low",
+      "title": "Certificate not yet valid",
+      "host": "git01",
+      "user": "host",
+      "line": 1,
+      "fingerprint": "SHA256:xDIE3v8+5PCu96Z2d0rEDhtPMtr24/471lAXRt/ZFTI",
+      "evidence": "key id 'git01.corp.example', serial 2001: valid after 2026-12-15T00:00:00Z",
+      "fix": "Check the issuing clock and validity window.",
+      "source": "git01/host/ssh_host_ed25519_key-cert.pub"
+    },
+    {
+      "id": "SKA091",
+      "severity": "low",
+      "title": "Duplicate key in the same file",
+      "host": "web01",
+      "user": "bob",
+      "line": 3,
+      "fingerprint": "SHA256:YU3u0s+pY6+htdwBEQYsgl0c9ouCiEpgAuy7uD24JkA",
+      "evidence": "SHA256:YU3u0s+pY6+htdwBEQYsgl0c9ouCiEpgAuy7uD24JkA appears more than once in web01/bob/authorized_keys",
+      "fix": "Remove the repeated line.",
+      "source": "web01/bob/authorized_keys"
+    },
+    {
+      "id": "SKA004",
+      "severity": "info",
+      "title": "ECDSA key",
+      "host": "build01",
+      "user": "jenkins",
+      "line": 2,
+      "fingerprint": "SHA256:zKvfI+r3PPW709ZIpd31GPESSloEOYV62CZEBr9mXso",
+      "evidence": "ecdsa-sha2-nistp384, deployed 2 time(s)",
+      "fix": "ECDSA (NIST curves) is acceptable; Ed25519 is the usual default for new keys.",
+      "source": "build01/jenkins/authorized_keys"
+    },
+    {
+      "id": "SKA004",
+      "severity": "info",
+      "title": "ECDSA key",
+      "host": "db01",
+      "user": "carol",
+      "line": 2,
+      "fingerprint": "SHA256:VbRun2m9bicfDksPDbTvZ3CPbD8ui9DHeTuTCGRx4sg",
+      "evidence": "ecdsa-sha2-nistp256, deployed 3 time(s)",
+      "fix": "ECDSA (NIST curves) is acceptable; Ed25519 is the usual default for new keys.",
+      "source": "db01/carol/authorized_keys"
+    },
+    {
+      "id": "SKA004",
+      "severity": "info",
+      "title": "ECDSA key",
+      "host": "db02",
+      "user": "noah",
+      "line": 3,
+      "fingerprint": "SHA256:wo0WXd5XTh3Abasu2oxXJIG4snChNLkeGaEwRtmnVn0",
+      "evidence": "ecdsa-sha2-nistp256, deployed 1 time(s)",
+      "fix": "ECDSA (NIST curves) is acceptable; Ed25519 is the usual default for new keys.",
+      "source": "db02/noah/authorized_keys"
+    },
+    {
+      "id": "SKA004",
+      "severity": "info",
+      "title": "ECDSA key",
+      "host": "mon01",
+      "user": "admin",
+      "line": 2,
+      "fingerprint": "SHA256:Y6Dvv7eEa+yCbxdZf5Z249R8StMZ+CR5dijzqfxogsM",
+      "evidence": "ecdsa-sha2-nistp521, deployed 1 time(s)",
+      "fix": "ECDSA (NIST curves) is acceptable; Ed25519 is the usual default for new keys.",
+      "source": "mon01/admin/authorized_keys"
+    },
+    {
+      "id": "SKA004",
+      "severity": "info",
+      "title": "ECDSA key",
+      "host": "mon01",
+      "user": "monitor",
+      "line": 2,
+      "fingerprint": "SHA256:pi8VkiQbBjcWEPN2xh05AmoHrmn/G37l9QSTZQvQS3g",
+      "evidence": "ecdsa-sha2-nistp256, deployed 1 time(s)",
+      "fix": "ECDSA (NIST curves) is acceptable; Ed25519 is the usual default for new keys.",
+      "source": "mon01/monitor/authorized_keys"
+    },
+    {
+      "id": "SKA005",
+      "severity": "info",
+      "title": "RSA key: SHA-1 use not visible here",
+      "host": "build01",
+      "user": "henry",
+      "line": 2,
+      "fingerprint": "SHA256:gA2AZ+Lj2Ly21apkRxgRYCN7XIp1YU5O84JhoOah98g",
+      "evidence": "ssh-rsa key: SHA-1 versus SHA-2 signatures is negotiated per connection and cannot be read from the key",
+      "fix": "Make sure servers and clients negotiate rsa-sha2-256/512, not ssh-rsa (SHA-1) signatures.",
+      "source": "build01/henry/authorized_keys"
+    },
+    {
+      "id": "SKA005",
+      "severity": "info",
+      "title": "RSA key: SHA-1 use not visible here",
+      "host": "build01",
+      "user": "leo",
+      "line": 2,
+      "fingerprint": "SHA256:HQBHAlyGfw99F/gKqg4kHPp1dmoSHakSXcTncOcYnRw",
+      "evidence": "ssh-rsa key: SHA-1 versus SHA-2 signatures is negotiated per connection and cannot be read from the key",
+      "fix": "Make sure servers and clients negotiate rsa-sha2-256/512, not ssh-rsa (SHA-1) signatures.",
+      "source": "build01/leo/authorized_keys"
+    },
+    {
+      "id": "SKA005",
+      "severity": "info",
+      "title": "RSA key: SHA-1 use not visible here",
+      "host": "db01",
+      "user": "backup",
+      "line": 2,
+      "fingerprint": "SHA256:UDB0aKaJgdxH2vDEWqDcKaRqRhNVy1ReJ7MOk8s5xuM",
+      "evidence": "ssh-rsa key: SHA-1 versus SHA-2 signatures is negotiated per connection and cannot be read from the key",
+      "fix": "Make sure servers and clients negotiate rsa-sha2-256/512, not ssh-rsa (SHA-1) signatures.",
+      "source": "db01/backup/authorized_keys"
+    },
+    {
+      "id": "SKA005",
+      "severity": "info",
+      "title": "RSA key: SHA-1 use not visible here",
+      "host": "db02",
+      "user": "mia",
+      "line": 3,
+      "fingerprint": "SHA256:eUXl9lZw6FBiaIdxSxSiXAfmI9/9puZyBJ4w+Hd7oTU",
+      "evidence": "ssh-rsa key: SHA-1 versus SHA-2 signatures is negotiated per connection and cannot be read from the key",
+      "fix": "Make sure servers and clients negotiate rsa-sha2-256/512, not ssh-rsa (SHA-1) signatures.",
+      "source": "db02/mia/authorized_keys"
+    },
+    {
+      "id": "SKA005",
+      "severity": "info",
+      "title": "RSA key: SHA-1 use not visible here",
+      "host": "git01",
+      "user": "grace",
+      "line": 3,
+      "fingerprint": "SHA256:jAc7uAPR1iMfABQspuv+xgJORP1LaNSN4ZzuQBec5uw",
+      "evidence": "ssh-rsa key: SHA-1 versus SHA-2 signatures is negotiated per connection and cannot be read from the key",
+      "fix": "Make sure servers and clients negotiate rsa-sha2-256/512, not ssh-rsa (SHA-1) signatures.",
+      "source": "git01/grace/authorized_keys"
+    },
+    {
+      "id": "SKA005",
+      "severity": "info",
+      "title": "RSA key: SHA-1 use not visible here",
+      "host": "legacy01",
+      "user": "admin",
+      "line": 2,
+      "fingerprint": "SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s",
+      "evidence": "ssh-rsa key: SHA-1 versus SHA-2 signatures is negotiated per connection and cannot be read from the key",
+      "fix": "Make sure servers and clients negotiate rsa-sha2-256/512, not ssh-rsa (SHA-1) signatures.",
+      "source": "legacy01/admin/authorized_keys"
+    },
+    {
+      "id": "SKA005",
+      "severity": "info",
+      "title": "RSA key: SHA-1 use not visible here",
+      "host": "legacy01",
+      "user": "olivia",
+      "line": 2,
+      "fingerprint": "SHA256:EdeEFa2am9vYHvcfEPJFzuso6sVD4IVXEIZp/kq3XpE",
+      "evidence": "ssh-rsa key: SHA-1 versus SHA-2 signatures is negotiated per connection and cannot be read from the key",
+      "fix": "Make sure servers and clients negotiate rsa-sha2-256/512, not ssh-rsa (SHA-1) signatures.",
+      "source": "legacy01/olivia/authorized_keys"
+    },
+    {
+      "id": "SKA005",
+      "severity": "info",
+      "title": "RSA key: SHA-1 use not visible here",
+      "host": "legacy01",
+      "user": "oracle",
+      "line": 2,
+      "fingerprint": "SHA256:3I/DpSb70Moczj4d5EKDoYHB24mvSb1+xvD7g3dAcFs",
+      "evidence": "ssh-rsa key: SHA-1 versus SHA-2 signatures is negotiated per connection and cannot be read from the key",
+      "fix": "Make sure servers and clients negotiate rsa-sha2-256/512, not ssh-rsa (SHA-1) signatures.",
+      "source": "legacy01/oracle/authorized_keys"
+    },
+    {
+      "id": "SKA005",
+      "severity": "info",
+      "title": "RSA key: SHA-1 use not visible here",
+      "host": "web01",
+      "user": "bob",
+      "line": 2,
+      "fingerprint": "SHA256:YU3u0s+pY6+htdwBEQYsgl0c9ouCiEpgAuy7uD24JkA",
+      "evidence": "ssh-rsa key: SHA-1 versus SHA-2 signatures is negotiated per connection and cannot be read from the key",
+      "fix": "Make sure servers and clients negotiate rsa-sha2-256/512, not ssh-rsa (SHA-1) signatures.",
+      "source": "web01/bob/authorized_keys"
+    },
+    {
+      "id": "SKA060",
+      "severity": "info",
+      "title": "Trusted certificate authority",
+      "host": "bastion01",
+      "user": "ops",
+      "line": 2,
+      "fingerprint": "SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM",
+      "evidence": "ED25519 CA SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM trusted for ops@bastion01, principals=\"ops,sre\"",
+      "fix": "Confirm this CA is expected on this host and add principals= to limit it.",
+      "source": "bastion01/ops/authorized_keys"
+    },
+    {
+      "id": "SKA060",
+      "severity": "info",
+      "title": "Trusted certificate authority",
+      "host": "legacy01",
+      "user": "admin",
+      "line": 2,
+      "fingerprint": "SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s",
+      "evidence": "RSA CA SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s trusted for admin@legacy01, principals=\"admin\"",
+      "fix": "Confirm this CA is expected on this host and add principals= to limit it.",
+      "source": "legacy01/admin/authorized_keys"
+    },
+    {
+      "id": "SKA060",
+      "severity": "info",
+      "title": "Trusted certificate authority",
+      "host": "legacy01",
+      "user": "root",
+      "line": 4,
+      "fingerprint": "SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s",
+      "evidence": "RSA CA SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s trusted for root@legacy01, no principals= limit",
+      "fix": "Confirm this CA is expected on this host and add principals= to limit it.",
+      "source": "legacy01/root/authorized_keys"
+    },
+    {
+      "id": "SKA060",
+      "severity": "info",
+      "title": "Trusted certificate authority",
+      "host": "web01",
+      "user": "appuser",
+      "line": 2,
+      "fingerprint": "SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM",
+      "evidence": "ED25519 CA SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM trusted for appuser@web01, principals=\"app-deploy\"",
+      "fix": "Confirm this CA is expected on this host and add principals= to limit it.",
+      "source": "web01/appuser/authorized_keys"
+    },
+    {
+      "id": "SKA060",
+      "severity": "info",
+      "title": "Trusted certificate authority",
+      "host": "web02",
+      "user": "appuser",
+      "line": 2,
+      "fingerprint": "SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM",
+      "evidence": "ED25519 CA SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM trusted for appuser@web02, principals=\"app-deploy\"",
+      "fix": "Confirm this CA is expected on this host and add principals= to limit it.",
+      "source": "web02/appuser/authorized_keys"
+    },
+    {
+      "id": "SKA060",
+      "severity": "info",
+      "title": "Trusted certificate authority",
+      "host": "web03",
+      "user": "appuser",
+      "line": 2,
+      "fingerprint": "SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM",
+      "evidence": "ED25519 CA SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM trusted for appuser@web03, principals=\"app-deploy\"",
+      "fix": "Confirm this CA is expected on this host and add principals= to limit it.",
+      "source": "web03/appuser/authorized_keys"
+    },
+    {
+      "id": "SKA060",
+      "severity": "info",
+      "title": "Trusted certificate authority",
+      "host": "web04",
+      "user": "appuser",
+      "line": 2,
+      "fingerprint": "SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM",
+      "evidence": "ED25519 CA SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM trusted for appuser@web04, principals=\"app-deploy\"",
+      "fix": "Confirm this CA is expected on this host and add principals= to limit it.",
+      "source": "web04/appuser/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "(unknown)",
+      "user": "(unknown)",
+      "line": 1,
+      "fingerprint": "SHA256:gjXWtsE46z7wGTuRnFdmr4dZCE9Y8stt5pxeEQgleCk",
+      "evidence": "comment hints pat.lopez@corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "_pubkeys/new-hire-pat.pub"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "(unknown)",
+      "user": "(unknown)",
+      "line": 1,
+      "fingerprint": "SHA256:1u+90pPFINs+nmAjvIRi7VHOHJIxTS1f7DIYYdivI6k",
+      "evidence": "comment hints olivia.reed@corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "_pubkeys/olivia.reed.pub"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "backup01",
+      "user": "kara",
+      "line": 2,
+      "fingerprint": "SHA256:NjCoZCMi5vh8816zmqfdqTurgN6FEd2CaT5oHLehGfw",
+      "evidence": "comment hints kara.singh@corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "backup01/kara/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "bastion01",
+      "user": "alice",
+      "line": 2,
+      "fingerprint": "SHA256:wK3vyk5cVIQ2YZizeEXi0zf071IRAN7yYU9I/eNXPXQ",
+      "evidence": "comment hints alice.nguyen@corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "bastion01/alice/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "bastion01",
+      "user": "erin",
+      "line": 2,
+      "fingerprint": "SHA256:q2d5o2R7Kqw8g83ZLIYD6CYDg6dES2gQH747bqxD1Ao",
+      "evidence": "comment hints erin.walsh@corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "bastion01/erin/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "bastion01",
+      "user": "grace",
+      "line": 2,
+      "fingerprint": "SHA256:ainq/2xV1rTs/xcvpq6jY7ErpmQTWouqVVNUa6AsOks",
+      "evidence": "comment hints grace.park@corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "bastion01/grace/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "build01",
+      "user": "ansible",
+      "line": 2,
+      "fingerprint": "SHA256:8A/w4At10f1rYA+Uxv5vh0ZER55omrBCPyX3SAL984k",
+      "evidence": "comment hints ansible@bastion01.corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "build01/ansible/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "build01",
+      "user": "henry",
+      "line": 2,
+      "fingerprint": "SHA256:gA2AZ+Lj2Ly21apkRxgRYCN7XIp1YU5O84JhoOah98g",
+      "evidence": "comment hints henry.adams@corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "build01/henry/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "build01",
+      "user": "ivy",
+      "line": 2,
+      "fingerprint": "SHA256:UPJjuKmCQ5IOzPnuo7hyyIsK9ds0PlSvHufgz4jx/tk",
+      "evidence": "comment hints ivy.chen@corp.example, jack.moore@corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "build01/ivy/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "build01",
+      "user": "jenkins",
+      "line": 2,
+      "fingerprint": "SHA256:zKvfI+r3PPW709ZIpd31GPESSloEOYV62CZEBr9mXso",
+      "evidence": "comment hints jenkins@build01.corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "build01/jenkins/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "build01",
+      "user": "leo",
+      "line": 2,
+      "fingerprint": "SHA256:HQBHAlyGfw99F/gKqg4kHPp1dmoSHakSXcTncOcYnRw",
+      "evidence": "comment hints leo.rossi@corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "build01/leo/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "build01",
+      "user": "leo",
+      "line": 3,
+      "fingerprint": "SHA256:2cb6PU7w4AZsIV0sAvYehWLAYx+Psbrfmw1MC7e1aEs",
+      "evidence": "comment hints leo.rossi@corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "build01/leo/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "db01",
+      "user": "backup",
+      "line": 2,
+      "fingerprint": "SHA256:UDB0aKaJgdxH2vDEWqDcKaRqRhNVy1ReJ7MOk8s5xuM",
+      "evidence": "comment hints backup@backup01.corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "db01/backup/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "db01",
+      "user": "carol",
+      "line": 2,
+      "fingerprint": "SHA256:VbRun2m9bicfDksPDbTvZ3CPbD8ui9DHeTuTCGRx4sg",
+      "evidence": "comment hints carol.diaz@corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "db01/carol/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "db01",
+      "user": "dan",
+      "line": 2,
+      "fingerprint": "SHA256:Ouj8fD7XC+7eQO6ojossPSE0tDESGXwbN0mMN7pGECM",
+      "evidence": "comment hints dan.kim@corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "db01/dan/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "db01",
+      "user": "deploy",
+      "line": 2,
+      "fingerprint": "SHA256:Qny7eSsjfIupCy19rDI/BzuNji0TdQHTBCVQAFRYoL8",
+      "evidence": "comment hints deploy@build01.corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "db01/deploy/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "db01",
+      "user": "monitor",
+      "line": 2,
+      "fingerprint": "SHA256:GMy+22eL+Rc4Jmh9Rjlg12wAOEZhHVFIGXBqZUHUYg0",
+      "evidence": "comment hints monitor@mon01.corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "db01/monitor/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "db01",
+      "user": "svc-report",
+      "line": 2,
+      "fingerprint": "SHA256:XvQwgz2XyTNkGOB6axoInALR6IkbafRuPH4eh7Ts2bE",
+      "evidence": "comment hints svc-report@corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "db01/svc-report/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "db02",
+      "user": "mia",
+      "line": 2,
+      "fingerprint": "SHA256:y7n7QEWMxBtop6vNOIxvdLDQizgzqgTZqgZBQrLF8UM",
+      "evidence": "comment hints mia.ward@corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "db02/mia/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "legacy01",
+      "user": "olivia",
+      "line": 2,
+      "fingerprint": "SHA256:EdeEFa2am9vYHvcfEPJFzuso6sVD4IVXEIZp/kq3XpE",
+      "evidence": "comment hints olivia.reed@corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "legacy01/olivia/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "mon01",
+      "user": "monitor",
+      "line": 2,
+      "fingerprint": "SHA256:pi8VkiQbBjcWEPN2xh05AmoHrmn/G37l9QSTZQvQS3g",
+      "evidence": "comment hints monitor@mon01.corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "mon01/monitor/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "web01",
+      "user": "bob",
+      "line": 2,
+      "fingerprint": "SHA256:YU3u0s+pY6+htdwBEQYsgl0c9ouCiEpgAuy7uD24JkA",
+      "evidence": "comment hints bob.ortiz@corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "web01/bob/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "web02",
+      "user": "jack",
+      "line": 3,
+      "fingerprint": "SHA256:lZB0TGREkATraTPUk0nABE/tup4xCuVFFvtPZ5eNOTs",
+      "evidence": "comment hints jack.moore@corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "web02/jack/authorized_keys"
+    },
+    {
+      "id": "SKA090",
+      "severity": "info",
+      "title": "Comment holds an email-like owner hint",
+      "host": "web03",
+      "user": "frank",
+      "line": 2,
+      "fingerprint": "SHA256:+f443i5jWj3oD0YCN/wkMrSeE/DoGm3n6zTcmRpfhCI",
+      "evidence": "comment hints frank.li@corp.example (not validated)",
+      "fix": "Hints are not proof of ownership; confirm against the roster.",
+      "source": "web03/frank/authorized_keys"
+    }
+  ],
+  "keys": [
+    {
+      "sha256": "SHA256:+f443i5jWj3oD0YCN/wkMrSeE/DoGm3n6zTcmRpfhCI",
+      "md5": "MD5:43:16:bd:0a:2c:67:f3:a8:a0:11:92:04:5c:76:c9:45",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "frank.li@corp.example temp contractor"
+      ],
+      "deployments": [
+        {
+          "host": "web03",
+          "user": "frank",
+          "line": 2,
+          "source": "web03/frank/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "expiry-time=\"20261115\""
+        },
+        {
+          "host": "web04",
+          "user": "frank",
+          "line": 2,
+          "source": "web04/frank/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "frank.li"
+      ],
+      "teams": [
+        "sre"
+      ],
+      "status": "left",
+      "added": "2026-09-01",
+      "age_days": 91,
+      "email_hints": [
+        "frank.li@corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "web03",
+        "web04"
+      ]
+    },
+    {
+      "sha256": "SHA256:1u+90pPFINs+nmAjvIRi7VHOHJIxTS1f7DIYYdivI6k",
+      "md5": "MD5:92:40:ba:9d:47:ba:52:4f:97:d9:57:3b:0e:87:3d:f0",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "olivia.reed@corp.example"
+      ],
+      "deployments": [
+        {
+          "host": "(unknown)",
+          "user": "(unknown)",
+          "line": 1,
+          "source": "_pubkeys/olivia.reed.pub",
+          "kind": "pubfile",
+          "options": ""
+        },
+        {
+          "host": "bastion01",
+          "user": "olivia",
+          "line": 2,
+          "source": "bastion01/olivia/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "legacy01",
+          "user": "root",
+          "line": 2,
+          "source": "legacy01/root/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "from=\"10.20.0.0/16\""
+        }
+      ],
+      "owners": [
+        "olivia.reed"
+      ],
+      "teams": [
+        "security"
+      ],
+      "status": "active",
+      "added": "2024-06-06",
+      "age_days": 908,
+      "email_hints": [
+        "olivia.reed@corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "(unknown)",
+        "bastion01",
+        "legacy01"
+      ]
+    },
+    {
+      "sha256": "SHA256:2cb6PU7w4AZsIV0sAvYehWLAYx+Psbrfmw1MC7e1aEs",
+      "md5": "MD5:02:6a:79:5b:fe:8c:ce:6e:f0:f6:51:e5:0c:96:37:e7",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "leo.rossi@corp.example 2026"
+      ],
+      "deployments": [
+        {
+          "host": "build01",
+          "user": "leo",
+          "line": 3,
+          "source": "build01/leo/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "leo.rossi"
+      ],
+      "teams": [
+        "build"
+      ],
+      "status": "active",
+      "added": "2026-06-01",
+      "age_days": 183,
+      "email_hints": [
+        "leo.rossi@corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "build01"
+      ]
+    },
+    {
+      "sha256": "SHA256:3I/DpSb70Moczj4d5EKDoYHB24mvSb1+xvD7g3dAcFs",
+      "md5": "MD5:59:a7:70:66:bc:ee:b3:fa:ba:28:44:85:b8:87:dd:27",
+      "key_type": "ssh-rsa",
+      "label": "RSA",
+      "bits": 1024,
+      "comments": [
+        "old build box"
+      ],
+      "deployments": [
+        {
+          "host": "legacy01",
+          "user": "oracle",
+          "line": 2,
+          "source": "legacy01/oracle/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [],
+      "teams": [],
+      "status": "unknown",
+      "added": null,
+      "age_days": null,
+      "email_hints": [],
+      "is_ca": false,
+      "hosts": [
+        "legacy01"
+      ]
+    },
+    {
+      "sha256": "SHA256:4VhG9G8UQs08NhWXMjmI/mB+hVvHIDWJnLfp1pD2fY8",
+      "md5": "MD5:ef:55:d8:b3:9d:14:3f:e6:b1:99:d0:a0:ff:9a:62:8e",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "noah laptop"
+      ],
+      "deployments": [
+        {
+          "host": "db02",
+          "user": "noah",
+          "line": 2,
+          "source": "db02/noah/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "noah.blake"
+      ],
+      "teams": [
+        "data"
+      ],
+      "status": "active",
+      "added": "2025-05-05",
+      "age_days": 575,
+      "email_hints": [],
+      "is_ca": false,
+      "hosts": [
+        "db02"
+      ]
+    },
+    {
+      "sha256": "SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM",
+      "md5": "MD5:ee:41:94:a5:68:ec:fc:b8:86:9a:d8:7d:67:39:22:d7",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "corp user CA"
+      ],
+      "deployments": [
+        {
+          "host": "bastion01",
+          "user": "ops",
+          "line": 2,
+          "source": "bastion01/ops/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "cert-authority,principals=\"ops,sre\""
+        },
+        {
+          "host": "web01",
+          "user": "appuser",
+          "line": 2,
+          "source": "web01/appuser/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "cert-authority,principals=\"app-deploy\""
+        },
+        {
+          "host": "web02",
+          "user": "appuser",
+          "line": 2,
+          "source": "web02/appuser/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "cert-authority,principals=\"app-deploy\""
+        },
+        {
+          "host": "web03",
+          "user": "appuser",
+          "line": 2,
+          "source": "web03/appuser/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "cert-authority,principals=\"app-deploy\""
+        },
+        {
+          "host": "web04",
+          "user": "appuser",
+          "line": 2,
+          "source": "web04/appuser/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "cert-authority,principals=\"app-deploy\""
+        }
+      ],
+      "owners": [
+        "ssh-ca"
+      ],
+      "teams": [
+        "security"
+      ],
+      "status": "active",
+      "added": "2025-01-01",
+      "age_days": 699,
+      "email_hints": [],
+      "is_ca": true,
+      "hosts": [
+        "bastion01",
+        "web01",
+        "web02",
+        "web03",
+        "web04"
+      ]
+    },
+    {
+      "sha256": "SHA256:8A/w4At10f1rYA+Uxv5vh0ZER55omrBCPyX3SAL984k",
+      "md5": "MD5:83:d9:13:26:0a:99:2d:cd:d5:06:c6:7d:2e:5b:c5:51",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "ansible@bastion01.corp.example"
+      ],
+      "deployments": [
+        {
+          "host": "build01",
+          "user": "ansible",
+          "line": 2,
+          "source": "build01/ansible/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "from=\"10.20.0.10\""
+        },
+        {
+          "host": "db01",
+          "user": "ansible",
+          "line": 2,
+          "source": "db01/ansible/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "from=\"10.20.0.10\""
+        },
+        {
+          "host": "db02",
+          "user": "ansible",
+          "line": 2,
+          "source": "db02/ansible/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "from=\"10.20.0.10\""
+        },
+        {
+          "host": "legacy01",
+          "user": "root",
+          "line": 3,
+          "source": "legacy01/root/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "mon01",
+          "user": "ansible",
+          "line": 2,
+          "source": "mon01/ansible/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "from=\"10.20.0.10\""
+        },
+        {
+          "host": "web01",
+          "user": "ansible",
+          "line": 2,
+          "source": "web01/ansible/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "from=\"10.20.0.10\""
+        },
+        {
+          "host": "web02",
+          "user": "ansible",
+          "line": 2,
+          "source": "web02/ansible/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "from=\"10.20.0.10\""
+        }
+      ],
+      "owners": [
+        "svc-ansible"
+      ],
+      "teams": [
+        "platform"
+      ],
+      "status": "active",
+      "added": "2024-01-01",
+      "age_days": 1065,
+      "email_hints": [
+        "ansible@bastion01.corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "build01",
+        "db01",
+        "db02",
+        "legacy01",
+        "mon01",
+        "web01",
+        "web02"
+      ]
+    },
+    {
+      "sha256": "SHA256:D/ecDHKaWvDE0Fz8nar7BWQBfPCK88TCADFuNKGE2f4",
+      "md5": "MD5:cc:c0:dc:a8:f3:ab:d5:71:67:ed:46:7c:a6:55:f6:5c",
+      "key_type": "sk-ecdsa-sha2-nistp256@openssh.com",
+      "label": "ECDSA-SK",
+      "bits": 256,
+      "comments": [
+        "erin yubikey"
+      ],
+      "deployments": [
+        {
+          "host": "bastion01",
+          "user": "erin",
+          "line": 3,
+          "source": "bastion01/erin/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "erin.walsh"
+      ],
+      "teams": [
+        "sre"
+      ],
+      "status": "active",
+      "added": "2025-11-20",
+      "age_days": 376,
+      "email_hints": [],
+      "is_ca": false,
+      "hosts": [
+        "bastion01"
+      ]
+    },
+    {
+      "sha256": "SHA256:EdeEFa2am9vYHvcfEPJFzuso6sVD4IVXEIZp/kq3XpE",
+      "md5": "MD5:0e:68:66:a0:9b:bd:20:9f:b8:0e:a0:b9:61:72:37:91",
+      "key_type": "ssh-rsa",
+      "label": "RSA",
+      "bits": 2048,
+      "comments": [
+        "olivia.reed@corp.example old"
+      ],
+      "deployments": [
+        {
+          "host": "legacy01",
+          "user": "olivia",
+          "line": 2,
+          "source": "legacy01/olivia/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "olivia.reed"
+      ],
+      "teams": [
+        "security"
+      ],
+      "status": "left",
+      "added": "2018-02-02",
+      "age_days": 3224,
+      "email_hints": [
+        "olivia.reed@corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "legacy01"
+      ]
+    },
+    {
+      "sha256": "SHA256:GMy+22eL+Rc4Jmh9Rjlg12wAOEZhHVFIGXBqZUHUYg0",
+      "md5": "MD5:50:a4:25:f5:09:5c:1d:15:d1:04:03:ce:6b:60:82:42",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "monitor@mon01.corp.example"
+      ],
+      "deployments": [
+        {
+          "host": "db01",
+          "user": "monitor",
+          "line": 2,
+          "source": "db01/monitor/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "restrict,command=\"/usr/lib/nagios/plugins/check_by_ssh_wrapper\""
+        },
+        {
+          "host": "db02",
+          "user": "monitor",
+          "line": 2,
+          "source": "db02/monitor/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "restrict,command=\"/usr/lib/nagios/plugins/check_by_ssh_wrapper\""
+        },
+        {
+          "host": "web01",
+          "user": "monitor",
+          "line": 2,
+          "source": "web01/monitor/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "restrict,command=\"/usr/lib/nagios/plugins/check_by_ssh_wrapper\""
+        },
+        {
+          "host": "web02",
+          "user": "monitor",
+          "line": 2,
+          "source": "web02/monitor/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "restrict,command=\"/usr/lib/nagios/plugins/check_by_ssh_wrapper\""
+        },
+        {
+          "host": "web03",
+          "user": "monitor",
+          "line": 2,
+          "source": "web03/monitor/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "restrict,command=\"/usr/lib/nagios/plugins/check_by_ssh_wrapper\""
+        },
+        {
+          "host": "web04",
+          "user": "monitor",
+          "line": 2,
+          "source": "web04/monitor/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "restrict,command=\"/usr/lib/nagios/plugins/check_by_ssh_wrapper\""
+        }
+      ],
+      "owners": [
+        "svc-monitor"
+      ],
+      "teams": [
+        "sre"
+      ],
+      "status": "active",
+      "added": "2023-03-03",
+      "age_days": 1369,
+      "email_hints": [
+        "monitor@mon01.corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "db01",
+        "db02",
+        "web01",
+        "web02",
+        "web03",
+        "web04"
+      ]
+    },
+    {
+      "sha256": "SHA256:HQBHAlyGfw99F/gKqg4kHPp1dmoSHakSXcTncOcYnRw",
+      "md5": "MD5:30:35:3f:ac:e4:17:4d:ec:c5:8e:41:fe:1f:8c:58:5f",
+      "key_type": "ssh-rsa",
+      "label": "RSA",
+      "bits": 3072,
+      "comments": [
+        "leo.rossi@corp.example"
+      ],
+      "deployments": [
+        {
+          "host": "build01",
+          "user": "leo",
+          "line": 2,
+          "source": "build01/leo/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "leo.rossi"
+      ],
+      "teams": [
+        "build"
+      ],
+      "status": "active",
+      "added": "2022-12-12",
+      "age_days": 1450,
+      "email_hints": [
+        "leo.rossi@corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "build01"
+      ]
+    },
+    {
+      "sha256": "SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s",
+      "md5": "MD5:d2:ef:85:93:c0:0c:6b:78:4d:a0:df:bd:ef:e1:6a:52",
+      "key_type": "ssh-rsa",
+      "label": "RSA",
+      "bits": 2048,
+      "comments": [
+        "old CA 2019"
+      ],
+      "deployments": [
+        {
+          "host": "legacy01",
+          "user": "admin",
+          "line": 2,
+          "source": "legacy01/admin/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "cert-authority,principals=\"admin\",from=\"10.20.0.0/16\""
+        },
+        {
+          "host": "legacy01",
+          "user": "root",
+          "line": 4,
+          "source": "legacy01/root/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "cert-authority"
+        }
+      ],
+      "owners": [
+        "ssh-ca-2019"
+      ],
+      "teams": [
+        "security"
+      ],
+      "status": "left",
+      "added": "2019-01-01",
+      "age_days": 2891,
+      "email_hints": [],
+      "is_ca": true,
+      "hosts": [
+        "legacy01"
+      ]
+    },
+    {
+      "sha256": "SHA256:NjCoZCMi5vh8816zmqfdqTurgN6FEd2CaT5oHLehGfw",
+      "md5": "MD5:7d:5c:f0:f1:df:e4:48:81:81:84:6a:50:48:52:bc:47",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "kara.singh@corp.example"
+      ],
+      "deployments": [
+        {
+          "host": "backup01",
+          "user": "kara",
+          "line": 2,
+          "source": "backup01/kara/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "expiry-time=\"20270301\""
+        },
+        {
+          "host": "mon01",
+          "user": "kara",
+          "line": 2,
+          "source": "mon01/kara/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "kara.singh"
+      ],
+      "teams": [
+        "sre"
+      ],
+      "status": "active",
+      "added": "2023-09-09",
+      "age_days": 1179,
+      "email_hints": [
+        "kara.singh@corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "backup01",
+        "mon01"
+      ]
+    },
+    {
+      "sha256": "SHA256:Ouj8fD7XC+7eQO6ojossPSE0tDESGXwbN0mMN7pGECM",
+      "md5": "MD5:30:16:a4:21:21:00:1e:87:9b:83:f9:51:c4:df:c9:dd",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "dan.kim@corp.example"
+      ],
+      "deployments": [
+        {
+          "host": "db01",
+          "user": "dan",
+          "line": 2,
+          "source": "db01/dan/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "db02",
+          "user": "root",
+          "line": 2,
+          "source": "db02/root/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "from=\"10.20.0.0/16,!10.20.0.5\""
+        }
+      ],
+      "owners": [
+        "dan.kim"
+      ],
+      "teams": [
+        "dba"
+      ],
+      "status": "left",
+      "added": "2022-04-18",
+      "age_days": 1688,
+      "email_hints": [
+        "dan.kim@corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "db01",
+        "db02"
+      ]
+    },
+    {
+      "sha256": "SHA256:Qny7eSsjfIupCy19rDI/BzuNji0TdQHTBCVQAFRYoL8",
+      "md5": "MD5:83:ec:41:cf:48:47:57:e8:8a:7b:a9:6b:e5:ba:fb:ed",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "deploy@build01.corp.example"
+      ],
+      "deployments": [
+        {
+          "host": "db01",
+          "user": "deploy",
+          "line": 2,
+          "source": "db01/deploy/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "db02",
+          "user": "deploy",
+          "line": 2,
+          "source": "db02/deploy/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "git01",
+          "user": "deploy",
+          "line": 2,
+          "source": "git01/deploy/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "mon01",
+          "user": "deploy",
+          "line": 2,
+          "source": "mon01/deploy/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "web01",
+          "user": "deploy",
+          "line": 2,
+          "source": "web01/deploy/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "restrict,command=\"/usr/local/bin/deploy-hook\",from=\"10.40.0.0/24\""
+        },
+        {
+          "host": "web02",
+          "user": "deploy",
+          "line": 2,
+          "source": "web02/deploy/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "restrict,command=\"/usr/local/bin/deploy-hook\",from=\"10.40.0.0/24\""
+        },
+        {
+          "host": "web03",
+          "user": "deploy",
+          "line": 2,
+          "source": "web03/deploy/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "restrict,command=\"/usr/local/bin/deploy-hook\",from=\"10.40.0.0/24\""
+        },
+        {
+          "host": "web04",
+          "user": "deploy",
+          "line": 2,
+          "source": "web04/deploy/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "restrict,command=\"/usr/local/bin/deploy-hook\",from=\"10.40.0.0/24\""
+        }
+      ],
+      "owners": [
+        "svc-deploy"
+      ],
+      "teams": [
+        "platform"
+      ],
+      "status": "active",
+      "added": "2023-05-05",
+      "age_days": 1306,
+      "email_hints": [
+        "deploy@build01.corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "db01",
+        "db02",
+        "git01",
+        "mon01",
+        "web01",
+        "web02",
+        "web03",
+        "web04"
+      ]
+    },
+    {
+      "sha256": "SHA256:Rwth21LkJKEitdbj2bUoCspb4Cz4lH/hHljRi5jDuKY",
+      "md5": "MD5:d7:06:ac:54:03:fa:0a:f9:2f:3c:a1:55:5e:c3:ee:c3",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "ivy build runner"
+      ],
+      "deployments": [
+        {
+          "host": "build01",
+          "user": "ivy",
+          "line": 3,
+          "source": "build01/ivy/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "ivy.chen"
+      ],
+      "teams": [
+        "dev"
+      ],
+      "status": "active",
+      "added": "2025-07-07",
+      "age_days": 512,
+      "email_hints": [],
+      "is_ca": false,
+      "hosts": [
+        "build01"
+      ]
+    },
+    {
+      "sha256": "SHA256:UDB0aKaJgdxH2vDEWqDcKaRqRhNVy1ReJ7MOk8s5xuM",
+      "md5": "MD5:49:7d:ee:b9:0b:c2:9d:62:3a:69:32:e5:cb:13:16:91",
+      "key_type": "ssh-rsa",
+      "label": "RSA",
+      "bits": 2048,
+      "comments": [
+        "backup@backup01.corp.example"
+      ],
+      "deployments": [
+        {
+          "host": "db01",
+          "user": "backup",
+          "line": 2,
+          "source": "db01/backup/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "command=\"/usr/bin/rrsync -ro /var/lib\",restrict,from=\"10.30.0.10\""
+        },
+        {
+          "host": "db02",
+          "user": "backup",
+          "line": 2,
+          "source": "db02/backup/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "command=\"/usr/bin/rrsync -ro /var/lib\",restrict,from=\"10.30.0.10\""
+        }
+      ],
+      "owners": [
+        "svc-backup"
+      ],
+      "teams": [
+        "platform"
+      ],
+      "status": "active",
+      "added": "2020-01-01",
+      "age_days": 2526,
+      "email_hints": [
+        "backup@backup01.corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "db01",
+        "db02"
+      ]
+    },
+    {
+      "sha256": "SHA256:UPJjuKmCQ5IOzPnuo7hyyIsK9ds0PlSvHufgz4jx/tk",
+      "md5": "MD5:15:d8:c5:f4:2b:90:fb:b1:29:3c:2e:e7:ad:fa:dc:93",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "ivy.chen@corp.example",
+        "jack.moore@corp.example"
+      ],
+      "deployments": [
+        {
+          "host": "build01",
+          "user": "ivy",
+          "line": 2,
+          "source": "build01/ivy/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "git01",
+          "user": "ivy",
+          "line": 2,
+          "source": "git01/ivy/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "web02",
+          "user": "jack",
+          "line": 2,
+          "source": "web02/jack/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "ivy.chen",
+        "jack.moore"
+      ],
+      "teams": [
+        "dev"
+      ],
+      "status": "active",
+      "added": "2024-11-11",
+      "age_days": 750,
+      "email_hints": [
+        "ivy.chen@corp.example",
+        "jack.moore@corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "build01",
+        "git01",
+        "web02"
+      ]
+    },
+    {
+      "sha256": "SHA256:VbRun2m9bicfDksPDbTvZ3CPbD8ui9DHeTuTCGRx4sg",
+      "md5": "MD5:ba:91:ce:69:96:af:21:76:b6:c4:5b:be:ee:c7:42:08",
+      "key_type": "ecdsa-sha2-nistp256",
+      "label": "ECDSA",
+      "bits": 256,
+      "comments": [
+        "carol.diaz@corp.example"
+      ],
+      "deployments": [
+        {
+          "host": "db01",
+          "user": "carol",
+          "line": 2,
+          "source": "db01/carol/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "db01",
+          "user": "postgres",
+          "line": 2,
+          "source": "db01/postgres/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "db02",
+          "user": "carol",
+          "line": 2,
+          "source": "db02/carol/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "carol.diaz"
+      ],
+      "teams": [
+        "dba"
+      ],
+      "status": "active",
+      "added": "2023-01-09",
+      "age_days": 1422,
+      "email_hints": [
+        "carol.diaz@corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "db01",
+        "db02"
+      ]
+    },
+    {
+      "sha256": "SHA256:XvQwgz2XyTNkGOB6axoInALR6IkbafRuPH4eh7Ts2bE",
+      "md5": "MD5:39:7e:24:b8:2f:81:a6:9a:bc:92:12:92:1f:f7:df:d9",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "svc-report@corp.example"
+      ],
+      "deployments": [
+        {
+          "host": "db01",
+          "user": "svc-report",
+          "line": 2,
+          "source": "db01/svc-report/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [],
+      "teams": [],
+      "status": "unknown",
+      "added": null,
+      "age_days": null,
+      "email_hints": [
+        "svc-report@corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "db01"
+      ]
+    },
+    {
+      "sha256": "SHA256:Y6Dvv7eEa+yCbxdZf5Z249R8StMZ+CR5dijzqfxogsM",
+      "md5": "MD5:fa:9f:c4:a2:06:33:76:ee:c0:6b:d9:0f:8a:d2:17:0b",
+      "key_type": "ecdsa-sha2-nistp521",
+      "label": "ECDSA",
+      "bits": 521,
+      "comments": [],
+      "deployments": [
+        {
+          "host": "mon01",
+          "user": "admin",
+          "line": 2,
+          "source": "mon01/admin/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [],
+      "teams": [],
+      "status": "unknown",
+      "added": null,
+      "age_days": null,
+      "email_hints": [],
+      "is_ca": false,
+      "hosts": [
+        "mon01"
+      ]
+    },
+    {
+      "sha256": "SHA256:YMGdKkczkkU1mmoNuv67ti241kTkFssN74miXN7l7C0",
+      "md5": "MD5:53:d2:42:9c:3b:89:60:29:8c:de:78:4b:74:a6:fb:97",
+      "key_type": "ssh-dss",
+      "label": "DSA",
+      "bits": 1024,
+      "comments": [
+        "legacy-admin"
+      ],
+      "deployments": [
+        {
+          "host": "legacy01",
+          "user": "root",
+          "line": 5,
+          "source": "legacy01/root/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [],
+      "teams": [],
+      "status": "unknown",
+      "added": null,
+      "age_days": null,
+      "email_hints": [],
+      "is_ca": false,
+      "hosts": [
+        "legacy01"
+      ]
+    },
+    {
+      "sha256": "SHA256:YU3u0s+pY6+htdwBEQYsgl0c9ouCiEpgAuy7uD24JkA",
+      "md5": "MD5:42:75:19:ca:a7:a6:b4:b3:f9:a5:21:ce:22:f0:cc:82",
+      "key_type": "ssh-rsa",
+      "label": "RSA",
+      "bits": 4096,
+      "comments": [
+        "bob.ortiz@corp.example",
+        "bob.ortiz@corp.example copy"
+      ],
+      "deployments": [
+        {
+          "host": "web01",
+          "user": "bob",
+          "line": 2,
+          "source": "web01/bob/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "web01",
+          "user": "bob",
+          "line": 3,
+          "source": "web01/bob/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "web01",
+          "user": "root",
+          "line": 2,
+          "source": "web01/root/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "web02",
+          "user": "bob",
+          "line": 2,
+          "source": "web02/bob/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "bob.ortiz"
+      ],
+      "teams": [
+        "platform"
+      ],
+      "status": "active",
+      "added": "2021-06-14",
+      "age_days": 1996,
+      "email_hints": [
+        "bob.ortiz@corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "web01",
+        "web02"
+      ]
+    },
+    {
+      "sha256": "SHA256:ainq/2xV1rTs/xcvpq6jY7ErpmQTWouqVVNUa6AsOks",
+      "md5": "MD5:cd:e7:38:01:8d:be:7c:3c:13:82:ef:bf:51:76:44:40",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "grace.park@corp.example"
+      ],
+      "deployments": [
+        {
+          "host": "bastion01",
+          "user": "grace",
+          "line": 2,
+          "source": "bastion01/grace/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "git01",
+          "user": "grace",
+          "line": 2,
+          "source": "git01/grace/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "grace.park"
+      ],
+      "teams": [
+        "security"
+      ],
+      "status": "active",
+      "added": "2024-02-12",
+      "age_days": 1023,
+      "email_hints": [
+        "grace.park@corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "bastion01",
+        "git01"
+      ]
+    },
+    {
+      "sha256": "SHA256:dAPWBnkM2BtLghXAfSndyNzeIgqbnyRgy3jRFeLoOuQ",
+      "md5": "MD5:25:2e:d6:b6:97:3e:a2:cd:6b:91:ac:ad:c1:8f:ab:1b",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "temp-key"
+      ],
+      "deployments": [
+        {
+          "host": "db01",
+          "user": "ops",
+          "line": 2,
+          "source": "db01/ops/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [],
+      "teams": [],
+      "status": "unknown",
+      "added": null,
+      "age_days": null,
+      "email_hints": [],
+      "is_ca": false,
+      "hosts": [
+        "db01"
+      ]
+    },
+    {
+      "sha256": "SHA256:eUXl9lZw6FBiaIdxSxSiXAfmI9/9puZyBJ4w+Hd7oTU",
+      "md5": "MD5:13:c6:33:c6:10:56:12:f2:49:8c:87:a6:7c:75:4f:b6",
+      "key_type": "ssh-rsa",
+      "label": "RSA",
+      "bits": 3072,
+      "comments": [
+        "mia desktop"
+      ],
+      "deployments": [
+        {
+          "host": "db02",
+          "user": "mia",
+          "line": 3,
+          "source": "db02/mia/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "mia.ward"
+      ],
+      "teams": [
+        "data"
+      ],
+      "status": "active",
+      "added": "2023-03-03",
+      "age_days": 1369,
+      "email_hints": [],
+      "is_ca": false,
+      "hosts": [
+        "db02"
+      ]
+    },
+    {
+      "sha256": "SHA256:gA2AZ+Lj2Ly21apkRxgRYCN7XIp1YU5O84JhoOah98g",
+      "md5": "MD5:e0:05:77:f7:b6:33:c1:74:ff:4c:53:f2:a9:d4:e1:e2",
+      "key_type": "ssh-rsa",
+      "label": "RSA",
+      "bits": 2048,
+      "comments": [
+        "henry.adams@corp.example"
+      ],
+      "deployments": [
+        {
+          "host": "build01",
+          "user": "henry",
+          "line": 2,
+          "source": "build01/henry/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "git01",
+          "user": "henry",
+          "line": 2,
+          "source": "git01/henry/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "henry.adams"
+      ],
+      "teams": [
+        "dev"
+      ],
+      "status": "left",
+      "added": "2020-10-05",
+      "age_days": 2248,
+      "email_hints": [
+        "henry.adams@corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "build01",
+        "git01"
+      ]
+    },
+    {
+      "sha256": "SHA256:gjXWtsE46z7wGTuRnFdmr4dZCE9Y8stt5pxeEQgleCk",
+      "md5": "MD5:29:86:14:f9:56:6a:fb:89:d6:0f:1f:68:ab:25:b2:70",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "pat.lopez@corp.example"
+      ],
+      "deployments": [
+        {
+          "host": "(unknown)",
+          "user": "(unknown)",
+          "line": 1,
+          "source": "_pubkeys/new-hire-pat.pub",
+          "kind": "pubfile",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "pat.lopez"
+      ],
+      "teams": [
+        "dev"
+      ],
+      "status": "active",
+      "added": "2026-11-28",
+      "age_days": 3,
+      "email_hints": [
+        "pat.lopez@corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "(unknown)"
+      ]
+    },
+    {
+      "sha256": "SHA256:jAc7uAPR1iMfABQspuv+xgJORP1LaNSN4ZzuQBec5uw",
+      "md5": "MD5:f1:ce:80:88:b9:44:64:07:3d:45:f0:de:98:59:b9:e1",
+      "key_type": "ssh-rsa",
+      "label": "RSA",
+      "bits": 2048,
+      "comments": [
+        "grace old laptop"
+      ],
+      "deployments": [
+        {
+          "host": "git01",
+          "user": "grace",
+          "line": 3,
+          "source": "git01/grace/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "grace.park"
+      ],
+      "teams": [
+        "security"
+      ],
+      "status": "active",
+      "added": "2019-05-30",
+      "age_days": 2742,
+      "email_hints": [],
+      "is_ca": false,
+      "hosts": [
+        "git01"
+      ]
+    },
+    {
+      "sha256": "SHA256:lZB0TGREkATraTPUk0nABE/tup4xCuVFFvtPZ5eNOTs",
+      "md5": "MD5:29:98:b1:23:3e:4b:09:ae:cb:0b:2f:88:97:85:99:ad",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "jack.moore@corp.example laptop"
+      ],
+      "deployments": [
+        {
+          "host": "web02",
+          "user": "jack",
+          "line": 3,
+          "source": "web02/jack/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "jack.moore"
+      ],
+      "teams": [
+        "dev"
+      ],
+      "status": "active",
+      "added": "2025-12-01",
+      "age_days": 365,
+      "email_hints": [
+        "jack.moore@corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "web02"
+      ]
+    },
+    {
+      "sha256": "SHA256:pSeE8R6sgJowOcMTM+UDMenbnvhFZMkZkTixSp621PQ",
+      "md5": "MD5:0c:44:50:43:2c:d2:b1:0c:03:36:ab:16:7e:f5:0d:b7",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "ubuntu@ip-10-0-3-7"
+      ],
+      "deployments": [
+        {
+          "host": "web03",
+          "user": "ubuntu",
+          "line": 2,
+          "source": "web03/ubuntu/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [],
+      "teams": [],
+      "status": "unknown",
+      "added": null,
+      "age_days": null,
+      "email_hints": [],
+      "is_ca": false,
+      "hosts": [
+        "web03"
+      ]
+    },
+    {
+      "sha256": "SHA256:pi8VkiQbBjcWEPN2xh05AmoHrmn/G37l9QSTZQvQS3g",
+      "md5": "MD5:46:79:9c:15:1d:c2:42:78:b9:51:5b:84:f0:5f:7f:b5",
+      "key_type": "ecdsa-sha2-nistp256",
+      "label": "ECDSA",
+      "bits": 256,
+      "comments": [
+        "monitor@mon01.corp.example old"
+      ],
+      "deployments": [
+        {
+          "host": "mon01",
+          "user": "monitor",
+          "line": 2,
+          "source": "mon01/monitor/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [],
+      "teams": [],
+      "status": "unknown",
+      "added": null,
+      "age_days": null,
+      "email_hints": [
+        "monitor@mon01.corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "mon01"
+      ]
+    },
+    {
+      "sha256": "SHA256:q2d5o2R7Kqw8g83ZLIYD6CYDg6dES2gQH747bqxD1Ao",
+      "md5": "MD5:07:cc:08:c7:92:68:65:63:e5:c6:5e:cc:f5:0b:fd:0d",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "erin.walsh@corp.example"
+      ],
+      "deployments": [
+        {
+          "host": "bastion01",
+          "user": "erin",
+          "line": 2,
+          "source": "bastion01/erin/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "mon01",
+          "user": "erin",
+          "line": 2,
+          "source": "mon01/erin/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "erin.walsh"
+      ],
+      "teams": [
+        "sre"
+      ],
+      "status": "active",
+      "added": "2024-08-01",
+      "age_days": 852,
+      "email_hints": [
+        "erin.walsh@corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "bastion01",
+        "mon01"
+      ]
+    },
+    {
+      "sha256": "SHA256:rTOW/yxcKXN0UunHkabUVUh79BVaDYm0+z0uJ5rrxtY",
+      "md5": "MD5:cf:c1:47:7b:dc:f5:1e:33:47:43:ff:6e:a1:5b:21:44",
+      "key_type": "sk-ssh-ed25519@openssh.com",
+      "label": "ED25519-SK",
+      "bits": 256,
+      "comments": [
+        "kara yubikey"
+      ],
+      "deployments": [
+        {
+          "host": "backup01",
+          "user": "kara",
+          "line": 3,
+          "source": "backup01/kara/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "kara.singh"
+      ],
+      "teams": [
+        "sre"
+      ],
+      "status": "active",
+      "added": "2026-03-03",
+      "age_days": 273,
+      "email_hints": [],
+      "is_ca": false,
+      "hosts": [
+        "backup01"
+      ]
+    },
+    {
+      "sha256": "SHA256:u8OReirx552VtgsPAqorcZebh7chbzu91RqGkGoDVlQ",
+      "md5": "MD5:5d:1b:90:09:5c:e7:bd:a9:34:bf:d1:eb:d3:f5:98:4b",
+      "key_type": "sk-ssh-ed25519@openssh.com",
+      "label": "ED25519-SK",
+      "bits": 256,
+      "comments": [
+        "alice yubikey"
+      ],
+      "deployments": [
+        {
+          "host": "bastion01",
+          "user": "alice",
+          "line": 3,
+          "source": "bastion01/alice/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "alice.nguyen"
+      ],
+      "teams": [
+        "platform"
+      ],
+      "status": "active",
+      "added": "2026-02-10",
+      "age_days": 294,
+      "email_hints": [],
+      "is_ca": false,
+      "hosts": [
+        "bastion01"
+      ]
+    },
+    {
+      "sha256": "SHA256:wK3vyk5cVIQ2YZizeEXi0zf071IRAN7yYU9I/eNXPXQ",
+      "md5": "MD5:58:30:37:15:db:b3:5b:1e:f5:42:46:74:e9:30:cf:af",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "alice.nguyen@corp.example"
+      ],
+      "deployments": [
+        {
+          "host": "bastion01",
+          "user": "alice",
+          "line": 2,
+          "source": "bastion01/alice/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "bastion01",
+          "user": "root",
+          "line": 2,
+          "source": "bastion01/root/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "from=\"10.20.0.0/16,!10.20.0.5\",no-agent-forwarding"
+        },
+        {
+          "host": "web01",
+          "user": "alice",
+          "line": 2,
+          "source": "web01/alice/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "web02",
+          "user": "alice",
+          "line": 2,
+          "source": "web02/alice/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "web03",
+          "user": "alice",
+          "line": 2,
+          "source": "web03/alice/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "web04",
+          "user": "alice",
+          "line": 2,
+          "source": "web04/alice/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "alice.nguyen"
+      ],
+      "teams": [
+        "platform"
+      ],
+      "status": "active",
+      "added": "2025-03-02",
+      "age_days": 639,
+      "email_hints": [
+        "alice.nguyen@corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "bastion01",
+        "web01",
+        "web02",
+        "web03",
+        "web04"
+      ]
+    },
+    {
+      "sha256": "SHA256:wo0WXd5XTh3Abasu2oxXJIG4snChNLkeGaEwRtmnVn0",
+      "md5": "MD5:a0:d2:83:7b:1a:8e:e2:e7:2e:44:33:01:50:16:1a:08",
+      "key_type": "ecdsa-sha2-nistp256",
+      "label": "ECDSA",
+      "bits": 256,
+      "comments": [
+        "noah mac"
+      ],
+      "deployments": [
+        {
+          "host": "db02",
+          "user": "noah",
+          "line": 3,
+          "source": "db02/noah/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "noah.blake"
+      ],
+      "teams": [
+        "data"
+      ],
+      "status": "active",
+      "added": "2026-01-20",
+      "age_days": 315,
+      "email_hints": [],
+      "is_ca": false,
+      "hosts": [
+        "db02"
+      ]
+    },
+    {
+      "sha256": "SHA256:y7n7QEWMxBtop6vNOIxvdLDQizgzqgTZqgZBQrLF8UM",
+      "md5": "MD5:48:23:bd:f7:07:02:c8:fc:c1:70:29:c2:87:46:14:e6",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "mia.ward@corp.example"
+      ],
+      "deployments": [
+        {
+          "host": "db02",
+          "user": "mia",
+          "line": 2,
+          "source": "db02/mia/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [
+        "mia.ward"
+      ],
+      "teams": [
+        "data"
+      ],
+      "status": "active",
+      "added": "2024-04-04",
+      "age_days": 971,
+      "email_hints": [
+        "mia.ward@corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "db02"
+      ]
+    },
+    {
+      "sha256": "SHA256:yPbQHHoHwUMD2COeVAEtCFthGp6oyhg8iZikdasyfoQ",
+      "md5": "MD5:ba:93:17:06:35:14:7f:8b:e1:e4:05:07:02:84:53:d9",
+      "key_type": "ssh-ed25519",
+      "label": "ED25519",
+      "bits": 256,
+      "comments": [
+        "old laptop"
+      ],
+      "deployments": [
+        {
+          "host": "web04",
+          "user": "www-data",
+          "line": 2,
+          "source": "web04/www-data/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        }
+      ],
+      "owners": [],
+      "teams": [],
+      "status": "unknown",
+      "added": null,
+      "age_days": null,
+      "email_hints": [],
+      "is_ca": false,
+      "hosts": [
+        "web04"
+      ]
+    },
+    {
+      "sha256": "SHA256:zKvfI+r3PPW709ZIpd31GPESSloEOYV62CZEBr9mXso",
+      "md5": "MD5:9b:37:ad:7e:2d:fa:0d:d8:18:64:2e:87:6e:16:05:ae",
+      "key_type": "ecdsa-sha2-nistp384",
+      "label": "ECDSA",
+      "bits": 384,
+      "comments": [
+        "jenkins@build01.corp.example",
+        "jenkins@build01.corp.example tunnel"
+      ],
+      "deployments": [
+        {
+          "host": "build01",
+          "user": "jenkins",
+          "line": 2,
+          "source": "build01/jenkins/authorized_keys",
+          "kind": "authorized_keys",
+          "options": ""
+        },
+        {
+          "host": "git01",
+          "user": "git",
+          "line": 2,
+          "source": "git01/git/authorized_keys",
+          "kind": "authorized_keys",
+          "options": "permitopen=\"*:*\",no-pty"
+        }
+      ],
+      "owners": [
+        "svc-jenkins"
+      ],
+      "teams": [
+        "build"
+      ],
+      "status": "active",
+      "added": "2022-02-02",
+      "age_days": 1763,
+      "email_hints": [
+        "jenkins@build01.corp.example"
+      ],
+      "is_ca": false,
+      "hosts": [
+        "build01",
+        "git01"
+      ]
+    }
+  ],
+  "certificates": [
+    {
+      "host": "bastion01",
+      "user": "erin",
+      "source": "bastion01/erin/id_ed25519-cert.pub",
+      "line": 1,
+      "key_id": "erin.walsh@corp.example",
+      "serial": 1001,
+      "role": "user",
+      "key_type": "ssh-ed25519-cert-v01@openssh.com",
+      "sha256": "SHA256:E7EjkE9eUrug0oQbrvelZP4bB4ZPyHoJXHOCQWGkuqk",
+      "principals": [
+        "erin",
+        "sre"
+      ],
+      "valid_after": "2026-11-30T00:00:00Z",
+      "valid_before": "2026-12-02T00:00:00Z",
+      "critical_options": {},
+      "extensions": {
+        "permit-agent-forwarding": "",
+        "permit-port-forwarding": "",
+        "permit-pty": ""
+      },
+      "ca_type": "ssh-ed25519",
+      "ca_sha256": "SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM"
+    },
+    {
+      "host": "build01",
+      "user": "jenkins",
+      "source": "build01/jenkins/id_ed25519-cert.pub",
+      "line": 1,
+      "key_id": "jenkins-any",
+      "serial": 1003,
+      "role": "user",
+      "key_type": "ssh-ed25519-cert-v01@openssh.com",
+      "sha256": "SHA256:Ygc88hXyBHTQNT1p7pxaifyqInQ2rlUvlSXp6f13jV8",
+      "principals": [],
+      "valid_after": "2026-01-01T00:00:00Z",
+      "valid_before": "2036-01-01T00:00:00Z",
+      "critical_options": {},
+      "extensions": {
+        "permit-X11-forwarding": "",
+        "permit-agent-forwarding": "",
+        "permit-port-forwarding": "",
+        "permit-pty": "",
+        "permit-user-rc": ""
+      },
+      "ca_type": "ssh-ed25519",
+      "ca_sha256": "SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM"
+    },
+    {
+      "host": "git01",
+      "user": "host",
+      "source": "git01/host/ssh_host_ed25519_key-cert.pub",
+      "line": 1,
+      "key_id": "git01.corp.example",
+      "serial": 2001,
+      "role": "host",
+      "key_type": "ssh-ed25519-cert-v01@openssh.com",
+      "sha256": "SHA256:xDIE3v8+5PCu96Z2d0rEDhtPMtr24/471lAXRt/ZFTI",
+      "principals": [
+        "git01.corp.example"
+      ],
+      "valid_after": "2026-12-15T00:00:00Z",
+      "valid_before": "2027-06-15T00:00:00Z",
+      "critical_options": {},
+      "extensions": {},
+      "ca_type": "ssh-ed25519",
+      "ca_sha256": "SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM"
+    },
+    {
+      "host": "mon01",
+      "user": "monitor",
+      "source": "mon01/monitor/id_ed25519-cert.pub",
+      "line": 1,
+      "key_id": "monitor-forever",
+      "serial": 1004,
+      "role": "user",
+      "key_type": "ssh-ed25519-cert-v01@openssh.com",
+      "sha256": "SHA256:X1thGiV0+BNkVP1dBjra9GaZXcUocBMTBEypbhIpWUY",
+      "principals": [
+        "monitor"
+      ],
+      "valid_after": "always",
+      "valid_before": "forever",
+      "critical_options": {
+        "force-command": "/usr/lib/nagios/plugins/check_all",
+        "source-address": "10.50.0.0/24"
+      },
+      "extensions": {},
+      "ca_type": "ssh-ed25519",
+      "ca_sha256": "SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM"
+    },
+    {
+      "host": "web01",
+      "user": "appuser",
+      "source": "web01/appuser/id_ed25519-cert.pub",
+      "line": 1,
+      "key_id": "app-deploy-2026q3",
+      "serial": 1002,
+      "role": "user",
+      "key_type": "ssh-ed25519-cert-v01@openssh.com",
+      "sha256": "SHA256:NsOruPaCapaTwdS+e5hHT0sX2zFLbztzIckG05Pu8aI",
+      "principals": [
+        "app-deploy"
+      ],
+      "valid_after": "2026-07-01T00:00:00Z",
+      "valid_before": "2026-10-01T00:00:00Z",
+      "critical_options": {},
+      "extensions": {
+        "permit-pty": ""
+      },
+      "ca_type": "ssh-ed25519",
+      "ca_sha256": "SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM"
+    }
+  ],
+  "owners": [
+    {
+      "owner": "(unknown)",
+      "team": "",
+      "status": "unknown",
+      "keys": [
+        "SHA256:3I/DpSb70Moczj4d5EKDoYHB24mvSb1+xvD7g3dAcFs",
+        "SHA256:XvQwgz2XyTNkGOB6axoInALR6IkbafRuPH4eh7Ts2bE",
+        "SHA256:Y6Dvv7eEa+yCbxdZf5Z249R8StMZ+CR5dijzqfxogsM",
+        "SHA256:YMGdKkczkkU1mmoNuv67ti241kTkFssN74miXN7l7C0",
+        "SHA256:dAPWBnkM2BtLghXAfSndyNzeIgqbnyRgy3jRFeLoOuQ",
+        "SHA256:pSeE8R6sgJowOcMTM+UDMenbnvhFZMkZkTixSp621PQ",
+        "SHA256:pi8VkiQbBjcWEPN2xh05AmoHrmn/G37l9QSTZQvQS3g",
+        "SHA256:yPbQHHoHwUMD2COeVAEtCFthGp6oyhg8iZikdasyfoQ"
+      ],
+      "hosts": [
+        "db01",
+        "legacy01",
+        "mon01",
+        "web03",
+        "web04"
+      ],
+      "deployments": 8
+    },
+    {
+      "owner": "alice.nguyen",
+      "team": "platform",
+      "status": "active",
+      "keys": [
+        "SHA256:u8OReirx552VtgsPAqorcZebh7chbzu91RqGkGoDVlQ",
+        "SHA256:wK3vyk5cVIQ2YZizeEXi0zf071IRAN7yYU9I/eNXPXQ"
+      ],
+      "hosts": [
+        "bastion01",
+        "web01",
+        "web02",
+        "web03",
+        "web04"
+      ],
+      "deployments": 7
+    },
+    {
+      "owner": "bob.ortiz",
+      "team": "platform",
+      "status": "active",
+      "keys": [
+        "SHA256:YU3u0s+pY6+htdwBEQYsgl0c9ouCiEpgAuy7uD24JkA"
+      ],
+      "hosts": [
+        "web01",
+        "web02"
+      ],
+      "deployments": 4
+    },
+    {
+      "owner": "carol.diaz",
+      "team": "dba",
+      "status": "active",
+      "keys": [
+        "SHA256:VbRun2m9bicfDksPDbTvZ3CPbD8ui9DHeTuTCGRx4sg"
+      ],
+      "hosts": [
+        "db01",
+        "db02"
+      ],
+      "deployments": 3
+    },
+    {
+      "owner": "dan.kim",
+      "team": "dba",
+      "status": "left",
+      "keys": [
+        "SHA256:Ouj8fD7XC+7eQO6ojossPSE0tDESGXwbN0mMN7pGECM"
+      ],
+      "hosts": [
+        "db01",
+        "db02"
+      ],
+      "deployments": 2
+    },
+    {
+      "owner": "erin.walsh",
+      "team": "sre",
+      "status": "active",
+      "keys": [
+        "SHA256:D/ecDHKaWvDE0Fz8nar7BWQBfPCK88TCADFuNKGE2f4",
+        "SHA256:q2d5o2R7Kqw8g83ZLIYD6CYDg6dES2gQH747bqxD1Ao"
+      ],
+      "hosts": [
+        "bastion01",
+        "mon01"
+      ],
+      "deployments": 3
+    },
+    {
+      "owner": "frank.li",
+      "team": "sre",
+      "status": "left",
+      "keys": [
+        "SHA256:+f443i5jWj3oD0YCN/wkMrSeE/DoGm3n6zTcmRpfhCI"
+      ],
+      "hosts": [
+        "web03",
+        "web04"
+      ],
+      "deployments": 2
+    },
+    {
+      "owner": "grace.park",
+      "team": "security",
+      "status": "active",
+      "keys": [
+        "SHA256:ainq/2xV1rTs/xcvpq6jY7ErpmQTWouqVVNUa6AsOks",
+        "SHA256:jAc7uAPR1iMfABQspuv+xgJORP1LaNSN4ZzuQBec5uw"
+      ],
+      "hosts": [
+        "bastion01",
+        "git01"
+      ],
+      "deployments": 3
+    },
+    {
+      "owner": "henry.adams",
+      "team": "dev",
+      "status": "left",
+      "keys": [
+        "SHA256:gA2AZ+Lj2Ly21apkRxgRYCN7XIp1YU5O84JhoOah98g"
+      ],
+      "hosts": [
+        "build01",
+        "git01"
+      ],
+      "deployments": 2
+    },
+    {
+      "owner": "ivy.chen",
+      "team": "dev",
+      "status": "active",
+      "keys": [
+        "SHA256:Rwth21LkJKEitdbj2bUoCspb4Cz4lH/hHljRi5jDuKY",
+        "SHA256:UPJjuKmCQ5IOzPnuo7hyyIsK9ds0PlSvHufgz4jx/tk"
+      ],
+      "hosts": [
+        "build01",
+        "git01",
+        "web02"
+      ],
+      "deployments": 4
+    },
+    {
+      "owner": "jack.moore",
+      "team": "dev",
+      "status": "active",
+      "keys": [
+        "SHA256:UPJjuKmCQ5IOzPnuo7hyyIsK9ds0PlSvHufgz4jx/tk",
+        "SHA256:lZB0TGREkATraTPUk0nABE/tup4xCuVFFvtPZ5eNOTs"
+      ],
+      "hosts": [
+        "build01",
+        "git01",
+        "web02"
+      ],
+      "deployments": 4
+    },
+    {
+      "owner": "kara.singh",
+      "team": "sre",
+      "status": "active",
+      "keys": [
+        "SHA256:NjCoZCMi5vh8816zmqfdqTurgN6FEd2CaT5oHLehGfw",
+        "SHA256:rTOW/yxcKXN0UunHkabUVUh79BVaDYm0+z0uJ5rrxtY"
+      ],
+      "hosts": [
+        "backup01",
+        "mon01"
+      ],
+      "deployments": 3
+    },
+    {
+      "owner": "leo.rossi",
+      "team": "build",
+      "status": "active",
+      "keys": [
+        "SHA256:2cb6PU7w4AZsIV0sAvYehWLAYx+Psbrfmw1MC7e1aEs",
+        "SHA256:HQBHAlyGfw99F/gKqg4kHPp1dmoSHakSXcTncOcYnRw"
+      ],
+      "hosts": [
+        "build01"
+      ],
+      "deployments": 2
+    },
+    {
+      "owner": "mia.ward",
+      "team": "data",
+      "status": "active",
+      "keys": [
+        "SHA256:eUXl9lZw6FBiaIdxSxSiXAfmI9/9puZyBJ4w+Hd7oTU",
+        "SHA256:y7n7QEWMxBtop6vNOIxvdLDQizgzqgTZqgZBQrLF8UM"
+      ],
+      "hosts": [
+        "db02"
+      ],
+      "deployments": 2
+    },
+    {
+      "owner": "noah.blake",
+      "team": "data",
+      "status": "active",
+      "keys": [
+        "SHA256:4VhG9G8UQs08NhWXMjmI/mB+hVvHIDWJnLfp1pD2fY8",
+        "SHA256:wo0WXd5XTh3Abasu2oxXJIG4snChNLkeGaEwRtmnVn0"
+      ],
+      "hosts": [
+        "db02"
+      ],
+      "deployments": 2
+    },
+    {
+      "owner": "olivia.reed",
+      "team": "security",
+      "status": "left",
+      "keys": [
+        "SHA256:1u+90pPFINs+nmAjvIRi7VHOHJIxTS1f7DIYYdivI6k",
+        "SHA256:EdeEFa2am9vYHvcfEPJFzuso6sVD4IVXEIZp/kq3XpE"
+      ],
+      "hosts": [
+        "(unknown)",
+        "bastion01",
+        "legacy01"
+      ],
+      "deployments": 4
+    },
+    {
+      "owner": "pat.lopez",
+      "team": "dev",
+      "status": "active",
+      "keys": [
+        "SHA256:gjXWtsE46z7wGTuRnFdmr4dZCE9Y8stt5pxeEQgleCk"
+      ],
+      "hosts": [
+        "(unknown)"
+      ],
+      "deployments": 1
+    },
+    {
+      "owner": "ssh-ca",
+      "team": "security",
+      "status": "active",
+      "keys": [
+        "SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM"
+      ],
+      "hosts": [
+        "bastion01",
+        "web01",
+        "web02",
+        "web03",
+        "web04"
+      ],
+      "deployments": 5
+    },
+    {
+      "owner": "ssh-ca-2019",
+      "team": "security",
+      "status": "left",
+      "keys": [
+        "SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s"
+      ],
+      "hosts": [
+        "legacy01"
+      ],
+      "deployments": 2
+    },
+    {
+      "owner": "svc-ansible",
+      "team": "platform",
+      "status": "active",
+      "keys": [
+        "SHA256:8A/w4At10f1rYA+Uxv5vh0ZER55omrBCPyX3SAL984k"
+      ],
+      "hosts": [
+        "build01",
+        "db01",
+        "db02",
+        "legacy01",
+        "mon01",
+        "web01",
+        "web02"
+      ],
+      "deployments": 7
+    },
+    {
+      "owner": "svc-backup",
+      "team": "platform",
+      "status": "active",
+      "keys": [
+        "SHA256:UDB0aKaJgdxH2vDEWqDcKaRqRhNVy1ReJ7MOk8s5xuM"
+      ],
+      "hosts": [
+        "db01",
+        "db02"
+      ],
+      "deployments": 2
+    },
+    {
+      "owner": "svc-deploy",
+      "team": "platform",
+      "status": "active",
+      "keys": [
+        "SHA256:Qny7eSsjfIupCy19rDI/BzuNji0TdQHTBCVQAFRYoL8"
+      ],
+      "hosts": [
+        "db01",
+        "db02",
+        "git01",
+        "mon01",
+        "web01",
+        "web02",
+        "web03",
+        "web04"
+      ],
+      "deployments": 8
+    },
+    {
+      "owner": "svc-jenkins",
+      "team": "build",
+      "status": "active",
+      "keys": [
+        "SHA256:zKvfI+r3PPW709ZIpd31GPESSloEOYV62CZEBr9mXso"
+      ],
+      "hosts": [
+        "build01",
+        "git01"
+      ],
+      "deployments": 2
+    },
+    {
+      "owner": "svc-monitor",
+      "team": "sre",
+      "status": "active",
+      "keys": [
+        "SHA256:GMy+22eL+Rc4Jmh9Rjlg12wAOEZhHVFIGXBqZUHUYg0"
+      ],
+      "hosts": [
+        "db01",
+        "db02",
+        "web01",
+        "web02",
+        "web03",
+        "web04"
+      ],
+      "deployments": 6
+    }
+  ],
+  "trusted_cas": {
+    "bastion01": [
+      {
+        "user": "ops",
+        "sha256": "SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM",
+        "type": "ssh-ed25519",
+        "comment": "corp user CA",
+        "principals": "ops,sre",
+        "line": 2,
+        "source": "bastion01/ops/authorized_keys"
+      }
+    ],
+    "legacy01": [
+      {
+        "user": "admin",
+        "sha256": "SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s",
+        "type": "ssh-rsa",
+        "comment": "old CA 2019",
+        "principals": "admin",
+        "line": 2,
+        "source": "legacy01/admin/authorized_keys"
+      },
+      {
+        "user": "root",
+        "sha256": "SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s",
+        "type": "ssh-rsa",
+        "comment": "old CA 2019",
+        "principals": "",
+        "line": 4,
+        "source": "legacy01/root/authorized_keys"
+      }
+    ],
+    "web01": [
+      {
+        "user": "appuser",
+        "sha256": "SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM",
+        "type": "ssh-ed25519",
+        "comment": "corp user CA",
+        "principals": "app-deploy",
+        "line": 2,
+        "source": "web01/appuser/authorized_keys"
+      }
+    ],
+    "web02": [
+      {
+        "user": "appuser",
+        "sha256": "SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM",
+        "type": "ssh-ed25519",
+        "comment": "corp user CA",
+        "principals": "app-deploy",
+        "line": 2,
+        "source": "web02/appuser/authorized_keys"
+      }
+    ],
+    "web03": [
+      {
+        "user": "appuser",
+        "sha256": "SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM",
+        "type": "ssh-ed25519",
+        "comment": "corp user CA",
+        "principals": "app-deploy",
+        "line": 2,
+        "source": "web03/appuser/authorized_keys"
+      }
+    ],
+    "web04": [
+      {
+        "user": "appuser",
+        "sha256": "SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM",
+        "type": "ssh-ed25519",
+        "comment": "corp user CA",
+        "principals": "app-deploy",
+        "line": 2,
+        "source": "web04/appuser/authorized_keys"
+      }
+    ]
+  },
+  "warnings": []
+}

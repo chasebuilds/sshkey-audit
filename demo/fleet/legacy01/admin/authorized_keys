@@ -1,0 +1,2 @@
+# collected 2026-12-01 from legacy01.corp.example (synthetic demo data)
+cert-authority,principals="admin",from="10.20.0.0/16" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCyJlpe38nbTYDScaaWEVuRLfX8FFOJ9ZLFXiG6rHZ+fvnqFc1T2FLf3Lf/fVJpNEI8AYrAClftsHiS5N4QteH0W5u7lY8iava27deRFyGEo85PNc1c841c38RtRAMxxCGOD+vCy/dJ7C9sorw5rS1qaJIBStVGSqlbJoHIaX1fopm9qEUuiI2wDZ/OgUVQAiYSpuP+ezGPFaqZOURG0uM0afJQB56fByAuh+f80MnbmDcVS+RZgcON+djVffd/9Xe+tb6c1t/cZXxgX7QS0gtqS3RzcaE5BgEV+ttxb270Bua+2SoyzVjMGdTBGvw/iKi2WNWV0pGxs/cgoNFUsf9l old CA 2019

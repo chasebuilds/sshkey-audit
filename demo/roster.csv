@@ -1,0 +1,34 @@
+key,owner,team,status,end_date,temporary,added
+alice.nguyen@corp.example,alice.nguyen,platform,active,,,2025-03-02
+SHA256:u8OReirx552VtgsPAqorcZebh7chbzu91RqGkGoDVlQ,alice.nguyen,platform,active,,,2026-02-10
+bob.ortiz@corp.example,bob.ortiz,platform,active,,,2021-06-14
+carol.diaz@corp.example,carol.diaz,dba,active,,,2023-01-09
+dan.kim@corp.example,dan.kim,dba,left,2026-09-30,,2022-04-18
+erin.walsh@corp.example,erin.walsh,sre,active,,,2024-08-01
+SHA256:D/ecDHKaWvDE0Fz8nar7BWQBfPCK88TCADFuNKGE2f4,erin.walsh,sre,active,,,2025-11-20
+SHA256:+f443i5jWj3oD0YCN/wkMrSeE/DoGm3n6zTcmRpfhCI,frank.li,sre,active,2026-11-15,yes,2026-09-01
+grace.park@corp.example,grace.park,security,active,,,2024-02-12
+grace old laptop,grace.park,security,active,,,2019-05-30
+henry.adams@corp.example,henry.adams,dev,left,2026-08-01,,2020-10-05
+SHA256:UPJjuKmCQ5IOzPnuo7hyyIsK9ds0PlSvHufgz4jx/tk,ivy.chen,dev,active,,,2025-01-15
+ivy build runner,ivy.chen,dev,active,,,2025-07-07
+jack.moore@corp.example,jack.moore,dev,active,,,2024-11-11
+jack.moore@corp.example laptop,jack.moore,dev,active,,,2025-12-01
+kara.singh@corp.example,kara.singh,sre,active,,,2023-09-09
+kara yubikey,kara.singh,sre,active,,,2026-03-03
+leo.rossi@corp.example,leo.rossi,build,active,,,2022-12-12
+leo.rossi@corp.example 2026,leo.rossi,build,active,,,2026-06-01
+mia.ward@corp.example,mia.ward,data,active,,,2024-04-04
+mia desktop,mia.ward,data,active,,,2023-03-03
+noah laptop,noah.blake,data,active,,,2025-05-05
+noah mac,noah.blake,data,active,,,2026-01-20
+olivia.reed@corp.example,olivia.reed,security,active,,,2024-06-06
+olivia.reed@corp.example old,olivia.reed,security,left,,,2018-02-02
+deploy@build01.corp.example,svc-deploy,platform,active,,,2023-05-05
+backup@backup01.corp.example,svc-backup,platform,active,,,2020-01-01
+ansible@bastion01.corp.example,svc-ansible,platform,active,,,2024-01-01
+jenkins@build01.corp.example,svc-jenkins,build,active,,,2022-02-02
+monitor@mon01.corp.example,svc-monitor,sre,active,,,2023-03-03
+SHA256:5qyxBzdP06wVp0WYEI2Uw3Bukua17o3FY25rDULj9yM,ssh-ca,security,active,,,2025-01-01
+SHA256:JG0ZcLy6mS5i7S3gVkNffUpco17sxwJpdhpAYeoC78s,ssh-ca-2019,security,left,2025-12-31,,2019-01-01
+pat.lopez@corp.example,pat.lopez,dev,active,,,2026-11-28

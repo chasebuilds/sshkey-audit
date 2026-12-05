@@ -1,0 +1,2 @@
+# collected 2026-12-01 from web04.corp.example (synthetic demo data)
+cert-authority,principals="app-deploy" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIEmfRhyzIqP0ZOD2i/hwC4//4ufovNBXzsAgmrNuHvQ corp user CA
