@@ -158,6 +158,11 @@ The HTML report has five views: overview, findings (severity filter and search),
 - OpenSSH PROTOCOL.u2f, FIDO key formats: https://raw.githubusercontent.com/openssh/openssh-portable/master/PROTOCOL.u2f
 - GitHub's SSH key fingerprints (test vectors): https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints and https://api.github.com/meta
 
+## Related projects
+
+- [ssh-audit-lite](https://github.com/chasebuilds/ssh-audit-lite): offline OpenSSH config auditor
+- [secretscan](https://github.com/chasebuilds/secretscan): secret scanner
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
