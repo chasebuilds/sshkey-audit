@@ -138,6 +138,7 @@ The HTML report has five views: overview, findings (severity filter and search),
 
 ## Honest limits
 
+- **Not affiliated with OpenSSH or OpenBSD.** This is an independent tool; their manual pages and protocol notes are cited only as references.
 - **Offline collection only.** You gather the files (from config management, a backup, or a collection script) and point the tool at the copy. It does not log in anywhere.
 - **No signature verification.** Certificates are parsed, and their CA is identified by fingerprint, but the CA signature is not checked. Treat certificate findings as "what the file claims".
 - **No sshd_config analysis.** `AuthorizedKeysFile`, `TrustedUserCAKeys`, `PubkeyAcceptedAlgorithms`, `AuthorizedPrincipalsFile` and similar settings change what actually works; use a separate sshd configuration auditor for that.
